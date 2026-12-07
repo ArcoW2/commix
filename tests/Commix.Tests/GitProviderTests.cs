@@ -216,6 +216,26 @@ public class GitProviderTests
     }
 
     [Fact]
+    public async Task IncomingAndOutgoingAgainstTheUpstream()
+    {
+        using var remote = new ScratchRepo();
+        var shared = remote.Commit("shared", ("a.txt", "1\n"));
+        using var scratch = new ScratchRepo();
+        scratch.Git("remote", "add", "origin", remote.Root);
+        scratch.Git("fetch", "-q", "origin");
+        scratch.Git("checkout", "-q", "-B", "main", "--track", "origin/main");
+        var theirs = remote.Commit("theirs", ("b.txt", "1\n"));
+        scratch.Git("fetch", "-q", "origin");
+        var mine = scratch.Commit("mine", ("c.txt", "1\n"));
+        var repo = await scratch.OpenAsync();
+        var main = (await repo.GetRefsAsync()).First(r => r.Kind == RefKind.Branch && r.Name == "main");
+        Assert.Equal("origin/main", main.Upstream);
+        Assert.Equal([theirs], (await repo.GetIncomingAsync(main, 10)).Select(c => c.Id));
+        Assert.Equal([mine], await repo.GetOutgoingAsync(main));
+        Assert.Equal([mine, shared], (await repo.GetLogAsync(main, 10, false)).Select(c => c.Id));
+    }
+
+    [Fact]
     public async Task EveryCommandIsLogged()
     {
         using var scratch = new ScratchRepo();
