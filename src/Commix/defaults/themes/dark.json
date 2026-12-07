@@ -1,0 +1,47 @@
+// Dark: the night colours, complete: the root of the dark themes (the others build on it).
+// Every colour name is set here, and the six branch colours; a theme on this base lists only what it changes.
+{
+  "name": "Dark",
+  "description": "neutral grey",
+  "colors": {
+    "bg": "#1e1f22",
+    "bgSide": "#25262a",
+    "bgBar": "#2b2d31",
+    "fg": "#d7dae0",
+    "fgDim": "#8b929c",
+    "border": "#3a3d44",
+    "accent": "#58a6ff",
+    "hover": "rgba(255, 255, 255, .07)",
+    "select": "#264f78",
+    "warning": "#d29922",
+
+    // Git (docs/plans/PLAN-rebuild-foldex-architecture.md 3.6): a change by its kind, the label pills, the banner of an
+    // operation in progress, the graph's lanes.
+    "added": "#3fb950",
+    "deleted": "#f85149",
+    "modified": "#d29922",
+    "conflict": "#e3b341",
+    "labelBranch": "#1f4f8f",
+    "labelRemote": "#4b3a7a",
+    "labelTag": "#5c4a12",
+    "labelCurrent": "#22643a",
+    "banner": "#3a2e12",
+    "bannerFg": "#e3b341",
+    "lane0": "#3794ff",
+    "lane1": "#f0883e",
+    "lane2": "#b180d7",
+    "lane3": "#3fb950",
+    "lane4": "#e06c9f",
+    "lane5": "#d9c34a",
+    "lane6": "#39c5cf",
+
+    // Code: LexPen's code colours (its themes' names), what a CodeMirror mode's tokens are drawn in.
+    "keyword": "#ff7b72",
+    "string": "#a5d6ff",
+    "comment": "#8b949e",
+    "number": "#79c0ff",
+    "title": "#d2a8ff",
+    "attr": "#7ee787"
+  },
+  "branches": ["#4fa3ff", "#ff6b6b", "#4cc76a", "#f0883e", "#b392f0", "#39c5bb"]
+}

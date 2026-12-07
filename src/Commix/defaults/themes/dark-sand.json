@@ -1,0 +1,19 @@
+// Dark sand: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Dark sand",
+  "description": "browner than parchment",
+  "base": "dark",
+  "colors": {
+    "bg": "#221d18",
+    "bgSide": "#29231d",
+    "bgBar": "#2f2822",
+    "fg": "#eae0d4",
+    "fgDim": "#a69888",
+    "border": "#463b31",
+    "accent": "#d09a5c",
+    "select": "#5a4430"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#d09a5c", "#4fa3ff", "#ff6b6b", "#4cc76a", "#b392f0", "#39c5bb"]
+}

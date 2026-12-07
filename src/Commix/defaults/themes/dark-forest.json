@@ -1,0 +1,19 @@
+// Dark forest: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Dark forest",
+  "description": "green tint",
+  "base": "dark",
+  "colors": {
+    "bg": "#15201a",
+    "bgSide": "#1a2820",
+    "bgBar": "#1f2e25",
+    "fg": "#d6e8d9",
+    "fgDim": "#90a898",
+    "border": "#2f4436",
+    "accent": "#5fd38d",
+    "select": "#2b5a3d"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#5fd38d", "#4fa3ff", "#ff6b6b", "#f0883e", "#b392f0", "#39c5bb"]
+}

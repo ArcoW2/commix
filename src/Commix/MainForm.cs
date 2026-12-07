@@ -31,6 +31,10 @@ sealed class MainForm : Form
     public string? Repository { get; private set; }
 
     string? opening;   // the folder to open once the page is there
+
+    /// <summary>The repository this window shows, or the folder it opens once its page is there (a window restored at
+    /// start): a launch with that folder comes here, not to a second window.</summary>
+    public string? RepositoryOrOpening => Repository ?? opening;
     Session? session;
 
     public MainForm(AppHost app, int key, string? repository)

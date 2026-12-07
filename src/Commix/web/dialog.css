@@ -1,0 +1,47 @@
+/* A modal floating window's page (dialog.html; Foldex's plan 14 3.7), after app.css and pane.css: its dialog fills the window
+   (the window takes the dialog's size), without the frame and the title a dialog over the page has (the window has
+   both). A dialog it opens itself (New tab over Customize) is modal inside it, as over the page. The widths and the
+   lists' heights are the dialogs' own, not a share of the window (the window follows the dialog, not the other way
+   round). */
+html, body { background: var(--bg-bar); }
+body { overflow: hidden; }
+dialog.inline[open] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+}
+dialog.inline.ask { width: 380px; }
+/* Customize the ribbon (dialogpage.js customizeHere; as LexPen's .mm-rb-customize): every action, Add, the ribbon as
+   lines, the buttons. */
+dialog.inline.rb-customize { width: auto; }
+.rbc-lists { display: flex; gap: 8px; align-items: stretch; }
+.rbc-side { display: flex; flex-direction: column; gap: 4px; width: 280px; }
+.rbc-side select, .rbc-search { font: inherit; color: var(--fg); background: var(--bg-side); border: 1px solid var(--border); border-radius: 4px; }
+.rbc-side select { flex: 1; min-height: 360px; }
+.rbc-search { padding: 3px 6px; }
+.rbc-mid { display: flex; align-items: center; }
+.rbc-buttons { display: flex; flex-direction: column; gap: 3px; min-width: 120px; }
+.rbc-buttons hr { width: 100%; border: 0; border-top: 1px solid var(--border); margin: 3px 0; }
+.rbc-tab { font-weight: 700; }
+.rbc-group { font-weight: 600; color: var(--accent); }
+.rbc-corner, .rbc-divider { color: var(--fg-dim); }
+/* About (dialogpage.js aboutHere; as LexPen's .mm-about): the name, a line, by whom, the coffee, whose idea it was, the build, a table
+   of what it runs on. */
+dialog.about { width: 540px; padding: 20px 24px; color: var(--fg); background: var(--bg); }
+dialog.about h1 { margin: 0 0 2px; font-size: 20px; font-weight: 600; }
+dialog.about p { margin: 0 0 8px; color: var(--fg-dim); }
+dialog.about .about-line { margin-bottom: 12px; font-size: 12px; }
+dialog.about .about-created { color: var(--fg); }
+dialog.about .about-by { margin-bottom: 14px; }
+dialog.about .about-coffee a { color: var(--accent); text-decoration: none; }   /* opens in the browser: PaneForm.NewWindowRequested */
+dialog.about .about-coffee a:hover, dialog.about .about-coffee a:focus-visible { text-decoration: underline; }
+dialog.about table { width: 100%; border-collapse: collapse; }
+dialog.about th { padding: 12px 0 4px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-dim); }
+dialog.about td { padding: 2px 0; }
+dialog.about td + td { padding-left: 20px; color: var(--fg-dim); font-family: Consolas, "Cascadia Mono", monospace; }
+dialog.about form { margin-top: 18px; }

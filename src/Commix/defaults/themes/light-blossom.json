@@ -1,0 +1,20 @@
+// Light blossom: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Light blossom",
+  "description": "soft rose",
+  "base": "light",
+  "colors": {
+    "bg": "#fbf1f1",
+    "bgSide": "#f5e6e7",
+    "bgBar": "#efdcde",
+    "fg": "#2b1a1c",
+    "fgDim": "#6e5558",
+    "border": "#e2c4c8",
+    "accent": "#b3263a",
+    "hover": "rgba(0, 0, 0, .06)",
+    "select": "#f4c3ca"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#b3263a", "#0969da", "#1a7f37", "#bc4c00", "#8250df", "#0f7b7b"]
+}

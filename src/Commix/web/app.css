@@ -1,0 +1,1043 @@
+/* ---------- Themes ----------
+   The colours of defaults\themes\light.json and dark.json, before the page has the theme (ThemeFile.cs reads the
+   names of the first block: a variable added there is a theme colour). A theme sets these on the root element. */
+:root {
+  --bg: #ffffff;
+  --bg-side: #f6f7f9;
+  --bg-bar: #eef0f3;
+  --fg: #1f2328;
+  --fg-dim: #656d76;
+  --border: #d8dce2;
+  --accent: #0969da;
+  --hover: rgba(0, 0, 0, .06);
+  --select: #b6d7ff;
+  --warning: #9a6700;
+  --branch-0: #0969da;
+  --branch-1: #cf222e;
+  --branch-2: #1a7f37;
+  --branch-3: #bc4c00;
+  --branch-4: #8250df;
+  --branch-5: #0f7b7b;
+  /* Git's colours (docs/plans/PLAN-rebuild-foldex-architecture.md 3.6): a change by its kind, the label pills (branch,
+     remote branch, tag, the branch checked out), the banner (an operation in progress), the graph's lanes. */
+  --added: #1a7f37;
+  --deleted: #cf222e;
+  --modified: #9a6700;
+  --conflict: #bc4c00;
+  --label-branch: #cfe2ff;
+  --label-remote: #e5dbff;
+  --label-tag: #fff1c2;
+  --label-current: #c8f0d2;
+  --banner: #fff8c5;
+  --banner-fg: #7a4e00;
+  --lane-0: #0969da;
+  --lane-1: #bc4c00;
+  --lane-2: #8250df;
+  --lane-3: #1a7f37;
+  --lane-4: #bf3989;
+  --lane-5: #7d6608;
+  --lane-6: #0f7b7b;
+  /* Code (LexPen's code colours, its themes' names): what a CodeMirror mode's tokens are drawn in. */
+  --keyword: #cf222e;
+  --string: #0a3069;
+  --comment: #6e7781;
+  --number: #0550ae;
+  --title: #8250df;
+  --attr: #116329;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1e1f22;
+  --bg-side: #25262a;
+  --bg-bar: #2b2d31;
+  --fg: #d7dae0;
+  --fg-dim: #8b929c;
+  --border: #3a3d44;
+  --accent: #58a6ff;
+  --hover: rgba(255, 255, 255, .07);
+  --select: #264f78;
+  --warning: #d29922;
+  --branch-0: #4fa3ff;
+  --branch-1: #ff6b6b;
+  --branch-2: #4cc76a;
+  --branch-3: #f0883e;
+  --branch-4: #b392f0;
+  --branch-5: #39c5bb;
+  --added: #3fb950;
+  --deleted: #f85149;
+  --modified: #d29922;
+  --conflict: #e3b341;
+  --label-branch: #1f4f8f;
+  --label-remote: #4b3a7a;
+  --label-tag: #5c4a12;
+  --label-current: #22643a;
+  --banner: #3a2e12;
+  --banner-fg: #e3b341;
+  --lane-0: #3794ff;
+  --lane-1: #f0883e;
+  --lane-2: #b180d7;
+  --lane-3: #3fb950;
+  --lane-4: #e06c9f;
+  --lane-5: #d9c34a;
+  --lane-6: #39c5cf;
+  --keyword: #ff7b72;
+  --string: #a5d6ff;
+  --comment: #8b949e;
+  --number: #79c0ff;
+  --title: #d2a8ff;
+  --attr: #7ee787;
+  color-scheme: dark;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  /* The window font (look.js applyFonts; the defaults until the settings are there). */
+  font: var(--app-size, 13px) var(--app-font, "Segoe UI", system-ui, sans-serif);
+  /* No browser text selection over rows, heads and buttons (a mouse let go during a confirmation left one); text
+     boxes keep theirs. */
+  user-select: none;
+}
+
+input, textarea {
+  user-select: text;
+}
+
+input, select, button, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Text boxes and lists in the theme's colours (F1's filter, the settings window). */
+input:not([type=checkbox]):not([type=radio]):not([type=color]), select, textarea {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ---------- The ribbon (ribbon.js; docs/plans/executed/19-PLAN-ribbon-change-mode.md; LexPen's taken over) ----------
+   Its tab names in a row of their own, under them the shown tab's groups, under those the grip for its height. The
+   sizes follow the height (ribbon.js rbApplyHeight, ribbonmodel.js ribbonSizes: --rb-r a row, --rb-sp spacing, --rb-f
+   text). */
+#ribbon { flex: none; background: var(--bg-bar); border-bottom: 1px solid var(--border); user-select: none; position: relative; outline: none;
+  --rb-row: calc(var(--rb-r, 30) * 1px); }   /* three: a large button's icon, two lines of label and a split's arrow row */
+#ribbon button { border: 1px solid transparent; color: var(--fg); font: inherit; cursor: default; }
+:where(#ribbon) button { background: none; }   /* weightless: a button's own background (lit, pressed, on) wins */
+.rb-tabs { display: flex; gap: 1px; padding: 2px 8px 0; }
+/* Light / dark at the far right (after the shield, when it shows): a moon in light mode, a sun in dark mode. */
+#ribbon .rb-mode { margin-left: auto; align-self: center; padding: 1px 4px; border: 0; background: none; color: var(--fg-dim); cursor: pointer; display: flex; }
+#ribbon .rb-mode:hover { background: var(--hover); color: var(--fg); }
+#ribbon .rb-mode .rb-sun, :root[data-theme=dark] #ribbon .rb-mode .rb-moon { display: none; }
+:root[data-theme=dark] #ribbon .rb-mode .rb-sun { display: block; }
+.rb-tab { padding: 3px 10px; position: relative; border-radius: 4px 4px 0 0; }
+.rb-tab:hover { background: var(--hover); }
+.rb-tab.on { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.rb-new { font-style: italic; color: var(--fg-dim) !important; }
+.rb-bodies { display: flex; align-items: stretch; overflow: hidden; padding: calc(3px * var(--rb-sp, 1)) 4px 0; font-size: calc(100% * var(--rb-f, 1)); }
+.rb-body { display: flex; align-items: stretch; flex: none; }
+.rb-body[hidden], .rb-group[hidden] { display: none; }
+.rb-group { position: relative; display: flex; flex-direction: column; padding: 0 5px; border-right: 1px solid var(--border); }
+.rb-cols { display: flex; align-items: stretch; gap: 1px; height: calc(var(--rb-row) * 3); }
+.rb-name { display: grid; grid-template-columns: 18px 1fr 18px; align-items: center; gap: 4px; min-height: calc(14px * var(--rb-f, 1));
+  font-size: .85em; color: var(--fg-dim); padding: calc(1px * var(--rb-sp, 1)) 0 calc(2px * var(--rb-sp, 1)); }   /* the corners in the group's corners, the name centred */
+.rb-name > span { grid-row: 1; grid-column: 2; text-align: center; white-space: nowrap; }
+.rb-name > .rb-left { grid-row: 1; grid-column: 1; }
+.rb-name > .rb-right { grid-row: 1; grid-column: 3; }
+#ribbon:not(.rb-names) .rb-name > span { visibility: hidden; }
+.rb-col { display: flex; flex-direction: column; justify-content: flex-start; }   /* one or two: at the top */
+/* A large button with a small one above or under it: a row shorter, its label on one line. */
+.rb-col-large > .rb-large { height: calc(var(--rb-row) * 2); }
+.rb-col-large > .rb-large .rb-label { -webkit-line-clamp: 1; max-width: var(--rb-ch); }
+.rb-div { width: 1px; margin: 4px 3px; background: var(--border); }
+#ribbon .rb-btn { position: relative; display: flex; align-items: center; gap: 5px; padding: 0 6px; border: 0; border-radius: 4px; white-space: nowrap; }
+.rb-small { height: var(--rb-row); }
+#ribbon .rb-large { flex-direction: column; justify-content: flex-start; gap: 1px; padding: calc(3px * var(--rb-sp, 1)) 6px; text-align: center; white-space: normal; }
+.rb-btn:hover { background: var(--hover); }
+.rb-small .rb-label { max-width: var(--rb-ch); overflow: hidden; text-overflow: ellipsis; }
+.rb-large .rb-label { max-width: calc(var(--rb-ch) / 2); line-height: var(--rb-lh, 1.3); overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: pre-line; }   /* a line break of its own (\n in its label); a small one: a space */
+.rb-icon { position: relative; display: inline-flex; flex: none; }
+.rb-letter { display: inline-grid; place-items: center; width: calc(14px * var(--rb-f, 1)); height: calc(14px * var(--rb-f, 1)); border: 1.4px solid currentColor; border-radius: 3px;
+  font-size: 9px; font-weight: 700; }
+.rb-large .rb-letter { width: calc((var(--rb-li, 32) - 4) * 1px); height: calc((var(--rb-li, 32) - 4) * 1px); font-size: 13px; }
+.rb-small .rb-svg { width: calc(16px * var(--rb-f, 1)); height: calc(16px * var(--rb-f, 1)); }
+.rb-large .rb-svg { width: calc(var(--rb-li, 32) * 1px); height: calc(var(--rb-li, 32) * 1px); }
+.rb-col-large > .rb-large .rb-svg { width: calc(var(--rb-li2, 19) * 1px); height: calc(var(--rb-li2, 19) * 1px); }
+/* Without an arrow row: that room for the icon too, up to 32. */
+.rb-large:not(:has([data-arrow])) .rb-svg { width: min(32px, calc((var(--rb-li, 32) + var(--rb-ar, 16) + 1) * 1px)); height: min(32px, calc((var(--rb-li, 32) + var(--rb-ar, 16) + 1) * 1px)); }
+.rb-col-large > .rb-large:not(:has([data-arrow])) .rb-svg { width: min(32px, calc((var(--rb-li2, 19) + var(--rb-ar, 16) + 1) * 1px)); height: min(32px, calc((var(--rb-li2, 19) + var(--rb-ar, 16) + 1) * 1px)); }
+/* A variant without a drawing of its own: its parameter in a small mark at the icon's corner. */
+.rb-mark { position: absolute; right: -6px; bottom: -3px; min-width: 9px; padding: 0 3px; border-radius: 7px; font-size: 9px;
+  font-weight: 700; line-height: 13px; text-align: center; background: var(--fg-dim); color: var(--bg); }
+.rb-arrow::after { content: ""; border: 4px solid transparent; border-top-color: currentColor; margin-top: 4px; }
+.rb-arrow { display: inline-grid; place-items: center; flex: none; }
+/* A split button (an action with a list): the arrow a part of its own behind a divider, each part lit on its own;
+   a small button's arrow the full height at its right, a large one's a row under the label, the button's width. */
+.rb-small .rb-arrow[data-arrow] { align-self: stretch; width: 18px; margin: 0 -6px 0 auto; border-radius: 0 4px 4px 0;
+  background: linear-gradient(var(--border), var(--border)) left center / 1px 12px no-repeat; }
+.rb-small:has(.rb-arrow[data-arrow]) .rb-text { align-self: stretch; flex: 1; }   /* the arrow at the button's right end */
+.rb-small:has(.rb-arrow[data-arrow]) .rb-label { padding-right: 4px; }
+.rb-large > .rb-arrow[data-arrow] { align-self: stretch; height: calc(var(--rb-ar, 16) * 1px); margin: auto -6px calc(-3px * var(--rb-sp, 1)); border-top: 1px solid var(--border);
+  border-radius: 0 0 4px 4px; }
+.rb-large > .rb-arrow::after { margin-top: 4px; }
+.rb-btn:has([data-arrow]):hover { background: none; }
+.rb-btn [data-arrow]:hover { background: var(--hover); }
+.rb-btn:has([data-arrow]):hover:not(:has([data-arrow]:hover)) { background: linear-gradient(var(--hover), var(--hover)) no-repeat;
+  background-size: var(--rb-main-w, 100%) var(--rb-main-h, 100%); }
+.rb-small:has([data-arrow]) { --rb-main-w: calc(100% - 18px); }
+.rb-large:has([data-arrow]) { --rb-main-h: calc(100% - (var(--rb-ar, 16) + 1) * 1px); }
+#ribbon .rb-btn.on { background: var(--select); color: var(--accent); }
+.rb-btn.off { opacity: .45; }
+.rb-btn.off:hover { background: none; }
+/* Pressed: darker than lit while the mouse button is down (a split button's part on its own). */
+#ribbon { --rb-down: color-mix(in srgb, var(--hover), var(--fg) 18%); }
+#ribbon .rb-btn:not(.off):not(:has([data-arrow])):active, #ribbon .rb-btn:not(.off) [data-arrow]:active, #ribbon .rb-corner:active { background: var(--rb-down); }
+#ribbon .rb-btn:not(.off):has([data-arrow]):active:not(:has([data-arrow]:active)) { background: linear-gradient(var(--rb-down), var(--rb-down)) no-repeat;
+  background-size: var(--rb-main-w, 100%) var(--rb-main-h, 100%); }
+/* 22 x 18 to hit, into the group's padding and down to its edge; the mark a small corner at the outside. */
+#ribbon .rb-corner { width: 22px; height: calc(18px * var(--rb-f, 1)); padding: 0; margin-bottom: -2px; border: 0; border-radius: 2px; flex: none; position: relative; }
+.rb-corner:hover { background: var(--hover); }
+.rb-corner.rb-right { margin-right: -4px; justify-self: end; }
+.rb-corner.rb-left { margin-left: -4px; }
+.rb-corner::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px;
+  border-right: 1.4px solid var(--fg-dim); border-bottom: 1.4px solid var(--fg-dim); }
+.rb-corner.rb-left::after { right: auto; left: 4px; border-right: 0; border-left: 1.4px solid var(--fg-dim); }
+.rb-corner.rb-empty { outline: 1px dashed var(--border); }
+.rb-corner.rb-empty::after { display: none; }
+/* A corner that opens a drop-down: a small arrow down, not the launcher mark. */
+.rb-corner.rb-drop-down::after { width: 0; height: 0; bottom: 5px; right: 6px; border: 4px solid transparent; border-top-color: var(--fg-dim); border-bottom: 0; }
+.rb-corner.rb-left.rb-drop-down::after { right: auto; left: 6px; border-left: 4px solid transparent; }
+.rb-more { flex: none; align-self: center; margin-left: auto; }
+.rb-more[hidden] { display: none; }
+.rb-tip { position: absolute; z-index: 20; left: 50%; bottom: -4px; transform: translateX(-50%); padding: 0 4px; border-radius: 3px;
+  font: 600 10px/14px var(--app-font, "Segoe UI"); color: var(--bg); background: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); pointer-events: none; }
+.rb-small > .rb-tip { left: 1px; bottom: -2px; transform: none; }
+/* Change mode: a dashed edge, Done at the right; the groups with a grip; the drop place marked. */
+body.rb-changing #ribbon { outline: 2px dashed var(--accent); outline-offset: -2px; }
+body.rb-changing .rb-bodies { overflow-x: auto; }
+#ribbon .rb-done { position: absolute; right: 6px; top: 4px; color: var(--accent); font-weight: 600; border: 1px solid var(--accent); border-radius: 4px; padding: 1px 10px; }
+.rb-grip { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; cursor: grab;
+  background: repeating-linear-gradient(transparent 0 2px, var(--fg-dim) 2px 3px); opacity: .5; }
+.rb-new-group .rb-cols { align-items: center; padding: 0 10px; color: var(--fg-dim); border: 1px dashed var(--border); border-radius: 4px; }
+.rb-missing { color: var(--warning) !important; }
+.rb-drop.rb-before { box-shadow: inset 2px 0 var(--accent); }
+.rb-drop.rb-after { box-shadow: inset -2px 0 var(--accent); }
+.rb-drop.rb-under { box-shadow: inset 0 -2px var(--accent); }
+.rb-drop:not(.rb-before):not(.rb-after):not(.rb-under) { outline: 2px solid var(--accent); }
+/* F1 docked: a row dragged to the ribbon with the pointer (ribbon.js rbCallDragStart), its name beside the pointer. */
+.rb-ghost { position: fixed; z-index: 1000; pointer-events: none; padding: 2px 8px; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg); color: var(--fg); opacity: 0.9; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.rb-ghost[hidden] { display: none; }
+.rb-text { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.rb-large .rb-text { align-items: flex-end; }
+/* Customize's chosen line (ribbon.js rbcShow). */
+.rb-picked { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+
+/* The height and showing it only when wanted. The grip: a strip of its own under the group names, dragged up or down;
+   a double click: the full height. */
+.rb-grip-h { height: 5px; cursor: ns-resize; }
+.rb-grip-h:hover, .rb-grip-h.on { background: linear-gradient(var(--accent), var(--accent)) center / 40px 2px no-repeat; }
+/* The button at the ribbon's right end, after the last group: a chevron up (only when wanted) or, slid down, a pin
+   (always). */
+#ribbon .rb-collapse { flex: none; align-self: flex-end; width: 22px; height: 18px; padding: 0; margin: 0 0 2px 4px; color: var(--fg-dim); border: 0; }
+.rb-collapse:hover { background: var(--hover); }
+.rb-more + .rb-collapse, .rb-done + .rb-collapse { margin-left: 4px; }
+.rb-more[hidden] + .rb-collapse { margin-left: auto; }
+.rb-collapse svg { width: 14px; height: 14px; }
+/* Only when wanted: the tab names stay, the buttons are hidden; shown, they slide down over the panes (which do not
+   move), with a shadow at their lower edge. */
+#ribbon.rb-on-demand:not(.rb-down) .rb-bodies, #ribbon.rb-on-demand .rb-grip-h { display: none; }
+#ribbon.rb-on-demand.rb-down .rb-bodies { position: absolute; left: 0; right: 0; top: 100%; z-index: 60;
+  padding-bottom: 2px; background: var(--bg-bar); border-bottom: 1px solid var(--border); box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+  animation: rb-slide .12s ease-out; }
+@keyframes rb-slide { from { transform: translateY(-8px); opacity: 0; } }
+
+/* F1 as a pane's page (palette.html, palettepane.js; Foldex's plan 14 3.7): the whole frame or window, the list scrolling in
+   the room left. */
+#palette.palette-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+}
+#palette .palette-list { flex: 1; min-height: 0; overflow: auto; }
+/* Its head: the name and version, and the ribbon's change mode (Foldex's plan 19 3.10): while on, its rows are dragged. */
+#palette .palette-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#palette .palette-head .about { flex: 1; }
+#palette .palette-ribbon { flex: none; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  padding: 3px 14px; font: inherit; cursor: default; }   /* in the theme's colours, as a dialog's buttons */
+#palette .palette-ribbon:hover { border-color: var(--accent); }
+#palette .palette-ribbon.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+#palette tr.draggable { cursor: grab; }
+
+#palette .filter {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+}
+
+#palette table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#palette td {
+  padding: 2px 6px;
+}
+
+#palette td:first-child, #palette td:last-child {
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+#palette tr.selected {
+  background: var(--select);
+}
+
+#palette tr.disabled {
+  opacity: 0.5;
+}
+
+
+/* The docks (Foldex's plan 12 3.1; app.js renderDock): top, then left | center | right, then bottom. */
+#panes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dock-middle {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.dock-area {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dock-left, .dock-right {
+  flex: none;
+}
+
+.dock-top, .dock-bottom {
+  flex: none;
+}
+
+.dock-center {
+  flex: 1;
+}
+
+/* A side area taking the center's room while the center is empty (app.js renderDock). */
+.dock-area.dock-fill {
+  flex: 1;
+}
+
+.dock-area > *, .dock-cell > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dock-split {
+  display: flex;
+}
+
+.dock-split.dock-column {
+  flex-direction: column;
+}
+
+.dock-cell {
+  display: flex;
+  flex-basis: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dock-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dock-group > .pane {
+  flex: 1;
+  min-height: 0;
+}
+
+.dock-group > .pane[hidden] {
+  display: none;
+}
+
+/* A group's tabs, each in its pane's branch colour (app.js drawTabs): a tint when not shown, stronger for the shown tab
+   of another group, full (text in the background colour) for the pane with the keyboard; all dimmed while another
+   window has the focus, as the heads. */
+.dock-tabs {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px 2px 0;
+  background: var(--bg-bar);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.dock-tab {
+  border: none;
+  border-radius: 3px 3px 0 0;
+  padding: 2px 10px;
+  white-space: nowrap;
+  cursor: default;
+  color: var(--fg-dim);
+  background: color-mix(in srgb, var(--branch, var(--accent)) calc(18% * var(--head-mix, 1)), var(--bg-bar));
+}
+
+/* A pane dragged between two tabs (app.js showLanding): its own tab out of its strip, and a gap where it lands. */
+.dock-tab.moving { display: none; }
+.dock-tab-gap {
+  flex: none;
+  min-width: 80px;
+  max-width: 240px;
+  padding: 2px 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  border: 2px dashed var(--accent);
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.dock-tab.on {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--branch, var(--accent)) calc(45% * var(--head-mix, 1)), var(--bg-bar));
+}
+
+.dock-tab.active {
+  color: var(--branch-text, var(--bg));
+  background: color-mix(in srgb, var(--branch, var(--accent)) calc(100% * var(--head-mix, 1)), var(--bg-bar));
+  font-weight: 600;
+}
+
+body[data-focus-away] .dock-tab.active {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--branch, var(--accent)) calc(55% * var(--head-mix, 1)), var(--bg-bar));
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  /* The colour of the branch it shows (app.js drawHeads); a pane without one: the accent. */
+  --pane-colour: var(--branch, var(--accent));
+  /* Its background: its own (--pane-base) made darker or lighter by the settings paneBgOther, paneBgBranch and
+     paneBgFocused (look.js applyPaneBackgrounds). */
+  --pane-base: var(--bg);
+  --pane-bg: color-mix(in srgb, var(--pane-base) var(--pane-keep-other, 100%), var(--pane-to-other, white));
+  background: var(--pane-bg);
+}
+
+.pane.in-branch {
+  --pane-bg: color-mix(in srgb, var(--pane-base) var(--pane-keep-branch, 100%), var(--pane-to-branch, white));
+}
+
+.pane.active {
+  --pane-bg: color-mix(in srgb, var(--pane-base) var(--pane-keep-focused, 100%), var(--pane-to-focused, white));
+}
+
+/* The pane with the keyboard (as LexPen's focus ring): a border laid over it in its branch colour, dimmed while the
+   focus is in another window. */
+.pane.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--pane-colour);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body[data-focus-away] .pane.active::after {
+  border-color: color-mix(in srgb, var(--pane-colour) 40%, transparent);
+}
+
+.pane > .head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  /* The head in its branch colour, by paneHeadMix (look.js): a tint while another pane has the keyboard, the full
+     share on the active one, its text the colour that stands out most from it (--branch-text). */
+  background: color-mix(in srgb, var(--pane-colour) calc(22% * var(--head-mix, 1)), var(--bg-bar));
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pane.active > .head {
+  background: color-mix(in srgb, var(--pane-colour) calc(100% * var(--head-mix, 1)), var(--bg-bar));
+  color: var(--branch-text, var(--bg));
+  font-weight: 600;
+}
+
+body[data-focus-away] .pane.active > .head {
+  background: color-mix(in srgb, var(--pane-colour) calc(55% * var(--head-mix, 1)), var(--bg-bar));
+  color: var(--fg);
+}
+
+.pane > .head .title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A pane's name (app.js drawHead; Foldex's plan 25): a child's before its folder, at most half the head; a root's the whole. */
+.pane > .head .pane-name {
+  flex: 0 1 auto;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.pane:not(.child) > .head .pane-name { flex: 1; max-width: none; }
+
+/* The connector (drag it onto another pane to follow that one) and the pin (a child stops following), app.js. */
+.pane > .head .connector {
+  width: 8px;
+  height: 12px;
+  flex: none;
+  border-left: 2px dotted currentColor;
+  border-right: 2px dotted currentColor;
+  opacity: 0.6;
+  cursor: grab;
+}
+
+.pane > .head .pin {
+  display: none;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.pane.child > .head .pin {
+  display: inline-block;
+}
+
+.pane.pinned > .head .pin {
+  background: currentColor;
+  opacity: 1;
+}
+
+body.connecting, body.connecting * {
+  cursor: alias !important;
+}
+
+.pane.drop-target::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* A parent's branches (app.js drawHeads): the first rightmost, each keeping its place; the active one full and larger. */
+.pane > .head .marks {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Every mark the same box, the others drawn smaller in it, so none moves when the active one changes. */
+.pane > .head .marks span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--bg);   /* seen on a head of any colour */
+  opacity: 0.45;
+  transform: scale(0.7);
+  cursor: pointer;
+}
+
+.pane > .head .marks span.on {
+  opacity: 1;
+  transform: none;
+  cursor: default;
+}
+
+.pane > .head button {
+  padding: 0 6px;
+}
+
+/* Splitters between areas and between the nodes of a split: thin, wider to grab than to see. */
+.splitter {
+  flex: none;
+  z-index: 1;
+  background: var(--border);
+}
+
+.splitter.splitter-col {
+  width: 1px;
+  cursor: col-resize;
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  background-clip: padding-box;
+  margin: 0 -2px;
+}
+
+.splitter.splitter-row {
+  height: 1px;
+  cursor: row-resize;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  background-clip: padding-box;
+  margin: -2px 0;
+}
+
+.body {
+  flex: 1;
+  /* The rows: the pane font (look.js), not the window's. */
+  font-family: var(--pane-font, inherit);
+  font-size: var(--pane-size, inherit);
+  overflow-y: auto;
+  position: relative;
+  outline: none;
+}
+
+.rows {
+  position: relative;
+}
+
+/* A pane of a page of its own (app.js PageView; Foldex's plan 14 3.0): its frame fills the pane under its head. */
+.pane.page > .body { overflow: hidden; }
+.pane.page > .body > .rows { position: absolute; inset: 0; }
+.pane-frame { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+/* A splitter, a head or a tab pressed (dragToDock), or a connector (dragConnector) dragged: the mouse stays with the window's
+   page, else the moves and the release went to a pane's frame under it and the drag stuck. */
+body.splitting .pane-frame, body.pane-press .pane-frame, body.connecting .pane-frame { pointer-events: none; }
+
+
+
+/* The highlights (look.js applyHighlights): hover, the selected items, and the focused one stronger, each the accent
+   by --X-up into its colour by --X-keep into the pane's background; the text inverted where it would not stand out
+   (--text-X). */
+.row:hover, .tile:hover {
+  background: color-mix(in srgb, var(--accent) var(--hover-up, 0%), color-mix(in srgb, var(--hover) var(--hover-keep, 100%), var(--pane-bg, var(--bg))));
+  color: var(--text-hover, inherit);
+}
+
+/* Hover on a selected item: a thin line around it in the text colour (light in dark mode, dark in light mode), so
+   hover shows there too, as xplorer2's; other items show hover by their colour only. */
+.row.selected:hover, .tile.selected:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 80%, transparent);
+}
+
+.row.selected, .tile.selected {
+  background: color-mix(in srgb, var(--accent) var(--selected-up, 0%), color-mix(in srgb, var(--select) var(--selected-keep, 40%), var(--pane-bg, var(--bg))));
+  color: var(--text-selected, inherit);
+}
+
+.row.selected.focused, .tile.selected.focused {
+  background: color-mix(in srgb, var(--accent) var(--focused-up, 30%), color-mix(in srgb, var(--select) var(--focused-keep, 100%), var(--pane-bg, var(--bg))));
+  color: var(--text-focused, inherit);
+}
+
+/* In a pane without the keyboard, or in any pane while another window has the focus (which pane gets the keys back is
+   not known then): a little less strong, the focused one still apart, the text its own colour. */
+.pane:not(.active) :is(.row, .tile).selected,
+body[data-focus-away] :is(.row, .tile).selected {
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) var(--selected-up, 0%), color-mix(in srgb, var(--select) var(--selected-keep, 40%), var(--pane-bg, var(--bg)))) 70%, var(--pane-bg, var(--bg)));
+  color: inherit;
+}
+
+.pane:not(.active) :is(.row, .tile).selected.focused,
+body[data-focus-away] :is(.row, .tile).selected.focused {
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) var(--focused-up, 30%), color-mix(in srgb, var(--select) var(--focused-keep, 100%), var(--pane-bg, var(--bg)))) 70%, var(--pane-bg, var(--bg)));
+}
+
+.body:focus .row.focused {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* Stripes or lines (Foldex's plan 11 3.5; look.js), weaker than hover and selection, which keep their colours. */
+:where(:root[data-row-lines="stripes"] .row.odd) {
+  background: color-mix(in srgb, var(--fg) var(--row-line-mix, 8%), transparent);
+}
+
+:where(:root[data-row-lines="lines"] .row) {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--fg) var(--row-line-mix, 8%), transparent);
+}
+
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 4px 8px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* The window's project at the left (projectmenu.js; a click: the Projects menu), then the status text. */
+#statusline {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+#project, #log-button {
+  flex: none;
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+#project:hover, #log-button:hover {
+  background: var(--hover);
+  border-color: var(--border);
+}
+
+/* The Log button (app.js drawLogButton): lit while the Log pane is shown, in the warning colour while a warning or a
+   failed operation waits unseen. */
+#log-button.on { border-color: var(--border); background: var(--hover); }
+#log-button.warn { color: var(--warning); }
+
+/* The Log pane (app.js LogView): a line per message or operation, its time dimmed. */
+.log-row { display: flex; gap: 10px; padding: 1px 8px; white-space: nowrap; }
+.log-time { flex: none; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.log-text { overflow: hidden; text-overflow: ellipsis; }
+.log-row.warn .log-text { color: var(--warning); }
+
+#status {
+  color: var(--fg-dim);
+}
+
+/* A small dialog of the page (projectmenu.js ask): a question, maybe a text box, OK and Cancel. */
+dialog.ask {
+  color: var(--fg);
+  background: var(--bg-bar);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  min-width: 320px;
+}
+
+dialog.ask::backdrop {
+  background: rgba(0, 0, 0, .25);
+}
+
+dialog.ask form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ask-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ask-buttons button {
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 14px;
+}
+
+.ask-buttons button:focus {
+  border-color: var(--accent);
+}
+
+#status.warn {
+  color: var(--warning);
+}
+
+/* What an action did (app.js statusAction): lit in the accent until it goes (the setting actionMessageSeconds), flashing
+   twice quickly as it comes. */
+#status.action {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 3px;
+  padding: 0 6px;
+  animation: action-flash 0.6s linear;
+}
+
+@keyframes action-flash {
+  0%, 50% { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+  25%, 75% { background: transparent; }
+}
+
+/* The progress bar (app.js showProgress): over the status line from where the status text starts to its end, the text
+   hidden while a long command runs (fetch, pull, push, clone); a piece of it going from left to right. */
+#progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+}
+
+#progress[hidden] {
+  display: none;
+}
+
+#progress .track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+#progress .track > div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  border-radius: 4px;
+  background: var(--accent);
+  animation: progress-run 1.2s ease-in-out infinite;
+}
+
+#progress.counted .track > div {
+  left: 0;
+  animation: none;
+  transition: width .15s linear;
+}
+
+@keyframes progress-run {
+  from { left: -35%; }
+  to { left: 100%; }
+}
+
+/* The status line in blocks, each of its own size, a thin line between them: the message takes the room there is
+   (cut off with "..."), the progress bar lies over its right end. */
+#statusline { gap: 0; align-items: center; }
+#statusline > * + * { border-left: 1px solid var(--border); }
+#project, #log-button { margin: 0 6px; }
+#status-area { position: relative; flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; padding: 0 8px; }
+#status { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+
+.ask-line {
+  color: var(--fg-dim);
+  padding-left: 8px;
+  overflow-wrap: anywhere;
+}
+
+
+/* Where a pane being dragged lands (app.js dragToDock). */
+.dock-mark {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  border: 2px solid var(--accent);
+  box-sizing: border-box;
+}
+
+body.docking, body.docking * {
+  cursor: move !important;
+}
+
+/* The page's own menus (menu.js). */
+.menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 180px;
+  padding: 3px 0;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+  outline: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 22px 3px 8px;
+  white-space: nowrap;
+  cursor: default;
+  position: relative;
+}
+
+.menu-item.hot {
+  background: var(--select);
+}
+
+.menu-item.off {
+  opacity: .45;
+}
+
+.menu-item.sub::after {
+  content: ">";
+  position: absolute;
+  right: 8px;
+  color: var(--fg-dim);
+}
+
+.menu.leftward .menu-item {
+  padding: 3px 12px 3px 18px;
+}
+
+.menu.leftward .menu-item.sub::after {
+  content: "<";
+  right: auto;
+  left: 6px;
+}
+
+/* The tree lines move with the label (menu.js puts them at a fixed x). */
+.menu.leftward .guide {
+  margin-left: 10px;
+}
+
+.menu-check {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.menu-check.on:not(.swatch) {
+  border-radius: 50%;
+  background: var(--fg);
+  transform: scale(.6);
+}
+
+.menu-check.swatch {
+  border-radius: 50%;
+}
+
+.menu-check.swatch.on {
+  box-shadow: 0 0 0 2px var(--fg);
+}
+
+/* An item's icon in the check mark's column; its key at the right, dimmed. */
+.menu-check.icon {
+  width: 16px;
+  height: 16px;
+}
+.menu-check.icon img { width: 16px; height: 16px; display: block; }
+.menu-key {
+  margin-left: auto;
+  padding-left: 24px;
+  color: var(--fg-dim);
+}
+
+.menu-line {
+  height: 1px;
+  margin: 3px 0;
+  background: var(--border);
+}
+
+/* Scrollbars of Commix's own look (as LexPen's), every one in the colours of where it is: inside a pane its pane
+   theme (--bg, --branch); the handle rounded, inset from the track's edges; the vertical bar's width and the
+   horizontal bar's height are settings (look.js puts them on the root). */
+::-webkit-scrollbar { width: var(--scrollbar-w, 12px); height: var(--scrollbar-h, 12px); }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-track { background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
+::-webkit-scrollbar-thumb {
+  min-width: 24px;
+  min-height: 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--branch, var(--fg-dim)) 70%, transparent) padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--branch, var(--fg-dim)) 85%, var(--fg)) padding-box; }
+::-webkit-scrollbar-thumb:active { background: color-mix(in srgb, var(--branch, var(--fg-dim)) 70%, var(--fg)) padding-box; }
+::-webkit-scrollbar-corner { background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
+
+/* Slim (the setting scrollbarsSlim, on the root as data-scrollbars): while the mouse is not over the scrolling part
+   (app.js puts .bars-full on it when it is), the bar keeps its room (nothing moves) but
+   is drawn slim: the track's background on its
+   far half, the handle a line of 2 px in the middle of that half. html, not :root: Chromium does not match :root
+   with the scrollbar pseudo-classes :vertical and :horizontal. */
+html[data-scrollbars="slim"] :not(.bars-full)::-webkit-scrollbar-track:vertical {
+  background: linear-gradient(to right, transparent 50%, color-mix(in srgb, var(--fg) 6%, var(--bg)) 50%);
+}
+html[data-scrollbars="slim"] :not(.bars-full)::-webkit-scrollbar-track:horizontal {
+  background: linear-gradient(to bottom, transparent 50%, color-mix(in srgb, var(--fg) 6%, var(--bg)) 50%);
+}
+html[data-scrollbars="slim"] :not(.bars-full)::-webkit-scrollbar-thumb:vertical {
+  border-width: 0 calc(var(--scrollbar-w, 12px) / 4 - 1px) 0 calc(var(--scrollbar-w, 12px) * 3 / 4 - 1px);
+  border-radius: 0;
+}
+html[data-scrollbars="slim"] :not(.bars-full)::-webkit-scrollbar-thumb:horizontal {
+  border-width: calc(var(--scrollbar-h, 12px) * 3 / 4 - 1px) 0 calc(var(--scrollbar-h, 12px) / 4 - 1px) 0;
+  border-radius: 0;
+}
+
+
+/* Not in front, with the setting ignoreActivationClick (app.js setInert): the page answers no mouse, not even
+   hovering. */
+body[data-inert] { pointer-events: none; }
+
+/* A ribbon button whose action the repository cannot do (actions.js actionHidden; ribbon.js ribbonRefresh): gone. */
+#ribbon .rb-btn[hidden] { display: none; }
+
+/* A command the repository ran, in the Log pane (logpane.js): in the code font. */
+.log-row.command .log-text { font-family: Consolas, "Cascadia Mono", monospace; }
+
+/* A notice's link in the status line (app.js showNotice: Create a Pull Request, ...): opened in the browser. */
+#status a { color: var(--accent); margin-left: 8px; cursor: pointer; text-decoration: none; }
+#status a:hover { text-decoration: underline; }
+
+/* No repository open in the window (app.js drawStart): the start view in the panes' place: Open, Clone, New, and the
+   repositories opened before. */
+#start { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: auto; background: var(--bg); }
+#start[hidden] { display: none; }
+#start .start-box { width: min(560px, calc(100% - 32px)); padding: 24px 28px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-side); }
+#start h1 { margin: 0 0 4px; font-size: 1.6em; font-weight: 600; }
+#start p { margin: 0 0 16px; color: var(--fg-dim); }
+#start .start-buttons { display: flex; gap: 8px; margin-bottom: 18px; }
+#start button { color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 5px 16px; cursor: pointer; }
+#start button:hover, #start button:focus-visible { border-color: var(--accent); outline: none; }
+#start h2 { margin: 0 0 6px; font-size: .85em; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-dim); }
+#start .start-recent { display: flex; flex-direction: column; gap: 2px; max-height: 40vh; overflow: auto; }
+#start .start-recent button { text-align: left; border-color: transparent; background: none; padding: 3px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#start .start-recent button:hover { background: var(--hover); }
+#start .start-none { color: var(--fg-dim); padding: 3px 8px; }
+body.no-repository #panes { display: none; }

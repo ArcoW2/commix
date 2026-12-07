@@ -1,0 +1,19 @@
+// Dark wine: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Dark wine",
+  "description": "red tint",
+  "base": "dark",
+  "colors": {
+    "bg": "#241618",
+    "bgSide": "#2c1b1e",
+    "bgBar": "#332024",
+    "fg": "#eedadb",
+    "fgDim": "#b0979a",
+    "border": "#4a2e33",
+    "accent": "#ff7b86",
+    "select": "#6a2d36"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#ff7b86", "#4fa3ff", "#4cc76a", "#f0883e", "#b392f0", "#39c5bb"]
+}

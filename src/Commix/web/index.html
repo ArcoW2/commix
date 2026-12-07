@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Commix</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="buttons.js" defer></script>
+  <script src="look.js" defer></script>
+  <script src="dates.js" defer></script>
+  <script src="panes.js" defer></script>
+  <script src="docks.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="panechannel.js" defer></script>
+  <script src="projectmenu.js" defer></script>
+  <script src="keys.js" defer></script>
+  <script src="actions.js" defer></script>
+  <script src="palette.js" defer></script>
+  <script src="ribbonmodel.js" defer></script>
+  <script src="ribbonicons.js" defer></script>
+  <script src="ribbon.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="no-repository">
+  <nav id="ribbon" hidden></nav>
+  <!-- The panes (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4), each a page of its own in a frame or a window;
+       while no repository is open, the start view in their place. -->
+  <main id="panes"></main>
+  <section id="start" hidden></section>
+  <footer>
+    <div id="statusline">
+      <button id="project" tabindex="-1"></button>
+      <button id="log-button" tabindex="-1" title="Log: the status line's messages and the commands run">Log</button>
+      <div id="status-area"><div id="status"></div>
+        <div id="progress" hidden title="A command runs"><div class="track"><div></div></div></div></div>
+    </div>
+  </footer>
+</body>
+</html>

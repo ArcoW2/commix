@@ -157,7 +157,7 @@ sealed class AppHost : ApplicationContext
     /// window used last; else the project it was open in last (its layout), or a new one.</summary>
     public MainForm OpenRepository(string path, MainForm? empty = null)
     {
-        var shown = windows.FirstOrDefault(w => w.Repository is { } r && (Same(r, path) || path.StartsWith(r.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)));
+        var shown = windows.FirstOrDefault(w => w.RepositoryOrOpening is { } r && (Same(r, path) || path.StartsWith(r.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)));
         if (shown is not null) return shown;
         if (empty is { Repository: null })
         {

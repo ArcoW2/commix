@@ -1,0 +1,19 @@
+// Dark ocean: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Dark ocean",
+  "description": "blue tint",
+  "base": "dark",
+  "colors": {
+    "bg": "#161c27",
+    "bgSide": "#1b2230",
+    "bgBar": "#202839",
+    "fg": "#d8e0ee",
+    "fgDim": "#909cb0",
+    "border": "#2e3a50",
+    "accent": "#6aa8ff",
+    "select": "#2a4a7a"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#6aa8ff", "#ff6b6b", "#4cc76a", "#f0883e", "#b392f0", "#39c5bb"]
+}

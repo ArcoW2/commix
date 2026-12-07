@@ -1,0 +1,27 @@
+// Commix's keys. Do not change this file: your own keys.json in %LOCALAPPDATA%\Commix overrides it key by key
+// ("F5": null takes a key away). F1 lists every action with its keys. A chord is two keys: "Ctrl+K, K".
+// GitM8's keys stay: F5 refresh, Ctrl+O open, Ctrl+Enter commit. Moving the cursor in a pane is the pane's own.
+{
+  "F1": "palette",
+  "Ctrl+F1": "ribbon.onDemand",
+  "F5": "repo.refresh",
+  "Ctrl+O": "repo.open",
+  "Ctrl+Enter": "changes.commit",
+  "Ctrl+Shift+Enter": "changes.amend",
+  "Ctrl+Shift+F": "remote.fetch",
+  "Ctrl+Shift+P": "remote.push",
+  "Ctrl+Shift+L": "remote.pull",
+  "Ctrl+Shift+B": "branch.new",
+  "Ctrl+L": "log.toggle",
+  "Ctrl+Comma": "settings.open",
+  "Ctrl+W": "pane.close",
+  "Alt+Shift+Left": "pane.toParent",
+  "Alt+Shift+Right": "pane.toChild",
+  "Alt+Shift+Down": "branch.next",
+  "F6": "pane.next",
+  "Shift+F6": "pane.previous",
+  "Ctrl+Alt+Left": ["pane.toSide", "left"],
+  "Ctrl+Alt+Right": ["pane.toSide", "right"],
+  "Ctrl+Alt+Up": ["pane.toSide", "up"],
+  "Ctrl+Alt+Down": ["pane.toSide", "down"],
+}

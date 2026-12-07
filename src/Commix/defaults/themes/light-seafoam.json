@@ -1,0 +1,20 @@
+// Light seafoam: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Light seafoam",
+  "description": "pale cool green",
+  "base": "light",
+  "colors": {
+    "bg": "#f1f8f3",
+    "bgSide": "#e6f2ea",
+    "bgBar": "#dcecdf",
+    "fg": "#172a1d",
+    "fgDim": "#52685a",
+    "border": "#c3dccb",
+    "accent": "#1e7a43",
+    "hover": "rgba(0, 0, 0, .06)",
+    "select": "#bfe6cb"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#1e7a43", "#0969da", "#cf222e", "#bc4c00", "#8250df", "#0f7b7b"]
+}

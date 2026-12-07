@@ -1,0 +1,25 @@
+{
+  "codemirror": "5.65.21",
+  "files": [
+    "lib/codemirror.js",
+    "addon/runmode/runmode.js",
+    "mode/xml/xml.js",
+    "mode/javascript/javascript.js",
+    "mode/css/css.js",
+    "mode/htmlmixed/htmlmixed.js",
+    "mode/clike/clike.js",
+    "mode/markdown/markdown.js",
+    "mode/yaml/yaml.js",
+    "mode/powershell/powershell.js",
+    "mode/python/python.js",
+    "mode/sql/sql.js",
+    "mode/pascal/pascal.js",
+    "mode/shell/shell.js",
+    "mode/ruby/ruby.js",
+    "mode/perl/perl.js",
+    "mode/php/php.js",
+    "mode/vb/vb.js",
+    "mode/vbscript/vbscript.js",
+    "mode/properties/properties.js"
+  ]
+}

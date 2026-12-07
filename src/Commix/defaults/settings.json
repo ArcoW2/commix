@@ -1,0 +1,48 @@
+// Commix's settings with their defaults. Do not change this file: your own settings.json in
+// %LOCALAPPDATA%\Commix holds only what you changed (you may edit it by hand, and copy it to another PC).
+// The Settings pane (View > Settings) shows them all.
+{
+  // ---------- Theme ----------
+  "followWindows": true,          // light or dark as Windows is (Settings > Personalization > Colors), at once
+  "theme": "light",               // "light" or "dark": the mode when not following Windows
+  "themeLight": "light",          // the theme in light mode (a file name in themes\ without .json)
+  "themeDark": "dark",            // the theme in dark mode
+
+  // ---------- Projects ----------
+  "projectsSort": "used-desc",    // Manage projects: "name", "created" or "used", then "-asc" or "-desc"
+  "defaultLayout": {},            // the layout new projects start with (View > Save layout as default);
+                                  // {} is Commix's own: History in the center, Changes at the left
+
+  // ---------- Fonts ----------
+  "appFont": "",                  // the window: ribbon, pane heads, status line; "" is Segoe UI
+  "appSize": 10,                  // in points, 4 to 36
+  "paneFont": "",                 // the rows of every pane; "" is Segoe UI
+  "paneSize": 10,                 // in points, 4 to 36
+
+  // ---------- Panes ----------
+  "paneBgFocused": 100,           // the background of the pane with the keyboard, in %: 100 the theme's, 0 black, 200 white
+  "paneBgBranch": 100,            // the background of the other panes in its branch (its parents, its children), the same way
+  "paneBgOther": 100,             // the background of the other panes, the same way
+  "paneThemeIntensity": 100,      // the branch colours, in %: 100 the theme's, 0 faint, 200 strong
+  "paneHeadMix": 100,             // 0 to 100: pane heads and tabs, 0 the window's colour, 100 the branch colour
+  "paneThemeMix": 8,              // 0 to 100: the inside of a pane, 0 the window's colours, 100 the branch colour
+  "focusIntensity": 100,          // the focused item's highlight, 0 to 200 %: 100 the theme's, lower fainter, higher stronger
+  "selectIntensity": 100,         // the other selected items' highlight, the same way
+  "hoverIntensity": 100,          // the highlight under the mouse, the same way
+  "ignoreActivationClick": true,  // a click on a window that is not in front only brings it to the front
+  "scrollbarsSlim": true,         // scrollbars drawn slim until the mouse is over their pane
+  "scrollbarWidth": 12,           // px, 4 to 30: the vertical scrollbars' width
+  "scrollbarHeight": 12,          // px, 4 to 30: the horizontal scrollbars' height
+  "rowLines": "none",             // rows in a list: "none", "stripes" (every other row shaded) or "lines" (a line under each)
+  "rowLinesIntensity": 8,         // 1 to 100: how strong the stripes or lines are, the text colour mixed in at that %
+  "rowHeight": 170,               // the row height in % of the pane font size, 100 to 300
+  "dateFormat": "",               // every date shown: "" Windows' short date and time, else a pattern (yyyy MM dd HH mm ss, ...; dates.js)
+  "sideBySideDiff": true,         // the Diff pane: the two versions side by side; false: inline
+
+  // ---------- Ribbon and status line ----------
+  "ribbonRememberTab": false,     // a window opens on the ribbon tab it showed when it closed; false: always on Home
+  "ribbonGroupNames": true,       // the ribbon's group names under their buttons; false: a group's name is its tooltip
+  "ribbonLabelWidth": 24,         // characters a small button's label may take before it is cut off with ..., 8 to 40
+  "logDetail": "commands",        // what the Log shows besides errors and messages: messages, commands (also the commands run), verbose (also progress)
+  "actionMessageSeconds": 2,      // seconds what an action did (Fetch done, ...) stays lit in the status line, 1 to 30
+}

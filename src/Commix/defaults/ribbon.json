@@ -1,0 +1,103 @@
+// The ribbon Commix ships (docs/plans/PLAN-rebuild-foldex-architecture.md 3.5; as Foldex's and LexPen's). Change it
+// in the window: right-click the ribbon > Change the ribbon (drag actions from F1 onto it, buttons, groups and tabs
+// around and off it) or Customize...; Commix then writes your own ribbon.json in %LOCALAPPDATA%\Commix, which replaces
+// this one whole. Reset to the shipped ribbon removes yours. A button whose action the repository cannot do (no
+// staging area, no stash, ...) is not shown.
+//
+// A tab: { "name", "groups" }. A group: { "name", "items", "corners" }.
+// An item: "divider", or a button {
+//   "action": an action's name (F1 lists them),
+//   "params": its parameters, a variant of the action (["tag"]),
+//   "size": "large" (the full height, icon above its label) or "small" (the default: icon and label, a third of it),
+//   "stack": true (under the small one before it, at most three in a column; or one under a large one alone),
+//   "label": its text, shorter than the action's title; "\n" a line break on a large button,
+//   "tip": its key tip, one or two letters (Alt shows them),
+//   "open": "dropDown" (an action with a list and a window: its list under the button; the default its window) }.
+// A group's "corners": { "left", "right" }: a small button beside the group's name, each an action's name,
+// [action, ...params], or { "action", "params", "open" }.
+{
+  "tabs": [
+    { "name": "Home", "groups": [
+      { "name": "Remote", "items": [
+        { "action": "remote.fetch", "size": "large", "label": "Fetch" },
+        { "action": "remote.pull", "size": "large", "label": "Pull" },
+        { "action": "remote.push", "size": "large", "label": "Push" },
+        { "action": "remote.sync", "size": "large", "label": "Sync" } ] },
+      { "name": "Commit", "items": [
+        { "action": "changes.commit", "size": "large", "label": "Commit" },
+        { "action": "changes.commitStaged", "label": "Commit staged" },
+        { "action": "changes.amend", "label": "Amend", "stack": true },
+        { "action": "stash.save", "label": "Stash", "stack": true } ] },
+      { "name": "In progress", "items": [
+        { "action": "repo.continue", "label": "Continue" },
+        { "action": "repo.abort", "label": "Abort", "stack": true } ] },
+      { "name": "Repository", "items": [
+        { "action": "repo.refresh", "size": "large", "label": "Refresh" } ] } ] },
+
+    { "name": "Repository", "groups": [
+      { "name": "Open", "corners": { "right": "repo.recent" }, "items": [
+        { "action": "repo.open", "size": "large", "label": "Open" },
+        { "action": "repo.clone", "label": "Clone" },
+        { "action": "repo.new", "label": "New", "stack": true },
+        { "action": "repo.recent", "label": "Recent", "stack": true } ] },
+      { "name": "Remotes", "items": [
+        { "action": "repo.remotes", "size": "large", "label": "Remotes" } ] },
+      { "name": "Folder", "items": [
+        { "action": "repo.explorer", "label": "Open in Explorer" },
+        { "action": "repo.terminal", "label": "Open in terminal", "stack": true } ] } ] },
+
+    { "name": "Branches", "groups": [
+      { "name": "Branch", "items": [
+        { "action": "branch.new", "size": "large", "label": "New\nbranch" },
+        { "action": "branch.checkout", "size": "large", "label": "Checkout" },
+        { "action": "branch.rename", "label": "Rename" },
+        { "action": "branch.delete", "label": "Delete", "stack": true },
+        { "action": "branch.setUpstream", "label": "Set upstream", "stack": true } ] },
+      { "name": "Combine", "items": [
+        { "action": "branch.merge", "size": "large", "label": "Merge into\ncurrent" },
+        { "action": "branch.rebase", "size": "large", "label": "Rebase onto\ncurrent" } ] },
+      { "name": "Tags", "items": [
+        { "action": "tag.new", "size": "large", "label": "New tag" } ] } ] },
+
+    { "name": "History", "groups": [
+      { "name": "Commit", "items": [
+        { "action": "history.cherryPick", "size": "large", "label": "Cherry-pick" },
+        { "action": "history.revert", "label": "Revert" },
+        { "action": "history.reset", "label": "Reset to commit", "stack": true } ] },
+      { "name": "Show", "items": [
+        { "action": "history.firstParent", "size": "large", "label": "First\nparent" },
+        { "action": "history.labels", "params": ["branch"], "label": "Branches" },
+        { "action": "history.labels", "params": ["remote"], "label": "Remote branches", "stack": true },
+        { "action": "history.labels", "params": ["tag"], "label": "Tags", "stack": true } ] } ] },
+
+    { "name": "Azure DevOps", "groups": [
+      { "name": "Pull requests", "items": [
+        { "action": "pr.new", "size": "large", "label": "New pull\nrequest" },
+        { "action": "pr.view", "size": "large", "label": "Pull\nrequests" } ] },
+      { "name": "Work items", "items": [
+        { "action": "workItems.link", "size": "large", "label": "Link work\nitems" } ] } ] },
+
+    { "name": "View", "groups": [
+      { "name": "Panes", "items": [
+        { "action": "pane.open", "size": "large", "label": "Panes" },
+        { "action": "log.toggle", "label": "Log" },
+        { "action": "pane.close", "label": "Close pane", "stack": true },
+        { "action": "pane.pin", "label": "Pin", "stack": true } ] },
+      { "name": "Diff", "items": [
+        { "action": "diff.inline", "label": "Inline" },
+        { "action": "diff.sideBySide", "label": "Side by side", "stack": true } ] },
+      { "name": "Projects", "corners": { "left": "projects.manage", "right": "projects.menu" }, "items": [
+        { "action": "projects.menu", "size": "large", "label": "Projects" },
+        { "action": "layout.saveDefault", "label": "Save layout as default" },
+        { "action": "layout.resetDefault", "label": "Reset layout", "stack": true } ] },
+      { "name": "Ribbon", "items": [
+        { "action": "ribbon.change", "label": "Change the ribbon" },
+        { "action": "ribbon.customize", "label": "Customize...", "stack": true },
+        { "action": "ribbon.reset", "label": "Reset the ribbon", "stack": true } ] },
+      { "name": "Commix", "items": [
+        { "action": "theme.toggle", "size": "large", "label": "Light /\ndark" },
+        { "action": "settings.open", "size": "large", "label": "Settings" },
+        { "action": "palette", "label": "All actions" },
+        { "action": "about", "label": "About", "stack": true } ] } ] }
+  ]
+}

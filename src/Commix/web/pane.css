@@ -1,0 +1,24 @@
+/* A pane's page (Foldex's plan 14 3.0), after app.css: one pane filling its frame or its window,
+   scrolling itself. */
+body {
+  display: block;
+  overflow: hidden;
+}
+
+.pane-page-body {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  outline: none;
+}
+
+.pane-page-body > .message {
+  padding: 12px;
+  color: var(--fg-dim);
+}
+
+/* A pane not built yet (placeholder.js): its title, the line, what it was told. */
+.placeholder { padding: 12px 16px; box-sizing: border-box; }
+.placeholder h1 { margin: 0 0 6px; font-size: 1.3em; font-weight: 600; }
+.placeholder p { margin: 0 0 6px; color: var(--fg-dim); }
+.placeholder .placeholder-info { font-size: .9em; overflow-wrap: anywhere; user-select: text; }

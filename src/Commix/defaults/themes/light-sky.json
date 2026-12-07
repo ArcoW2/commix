@@ -1,0 +1,20 @@
+// Light sky: from LexPen's theme of the same name, its app colours only.
+// A theme lists only what differs from its base; the base may be any theme. The names are in the README (Themes).
+{
+  "name": "Light sky",
+  "description": "cool blue",
+  "base": "light",
+  "colors": {
+    "bg": "#f2f6fc",
+    "bgSide": "#e8eff9",
+    "bgBar": "#dfe8f5",
+    "fg": "#17212e",
+    "fgDim": "#546277",
+    "border": "#c8d5e8",
+    "accent": "#1f5fbf",
+    "hover": "rgba(0, 0, 0, .06)",
+    "select": "#bcd4f6"
+  },
+  // The pane themes (Foldex's plan 13 3.6): the first the theme's own accent, then its base's without the nearest to it.
+  "branches": ["#1f5fbf", "#cf222e", "#1a7f37", "#bc4c00", "#8250df", "#0f7b7b"]
+}
