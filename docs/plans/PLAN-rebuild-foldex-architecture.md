@@ -4,6 +4,7 @@ Status: partly executed; see Status.
 
 - 2026-12-07: draft.
 - 2026-12-07: partly executed: repository, contracts, providers, steering, tests, docs.
+- 2026-12-07: partly executed: host, themes and settings, About, projects.
 
 Lives in the new project, Commix (`D:\prive\SynologyDrive\Projects\commix`); GitM8 is at `D:\Projects\GitM8`.
 
@@ -47,20 +48,20 @@ as LexPen has them. Nothing in GitM8 is changed; Commix only copies from it.
 | Steering | sequences of work, graph layout, merge model, pane state; answers the pages' messages | 3.3; 6.3 |
 | Tests | a tests project from the start; the fake provider | 3.9; 6.4 |
 | Docs | README, CLAUDE.md, plans skill | 3.10; 6.1 |
+| Host | Foldex's host, trimmed: single instance, pages, panes, data folder, settings | 3.2; 6.3; 6.5 |
+| Themes and settings | Foldex's themes and settings window; GitM8's settings mapped | 3.6; 6.5 |
+| About | as LexPen's, with the credit to Reinier | 3.7; 6.5 |
+| Projects | window layouts, each with its repository | 3.8; 6.3 |
 
 ### Not yet built
 
 | Part | What | Waits for | Reference |
 |---|---|---|---|
-| Host | Foldex's host, trimmed: built on the C# side (6.3); the window page's framework (docking, layout, ribbon, keys, F1, settings, projects, log) | -- | 3.2 |
-| Panes | every GitM8 view as a pane; which follow which | Steering, Git provider | 3.4 |
-| Ribbon, actions, keys | GitM8's menus and buttons as actions; `ribbon.json`, `keys.json`, F1 | Panes | 3.5 |
-| Themes and settings | Foldex's themes and settings window; GitM8's settings mapped | Host | 3.6 |
+| Panes | every GitM8 view as a pane: History, Commit, Commit files, Changes, Stashes, Branches, Merge, Pull request (placeholders now; the Log is built) | -- | 3.4 |
+| Ribbon, actions, keys | built for the window (6.5); the actions a pane carries out wait for its page | Panes | 3.5 |
 | Dialogs | GitM8's dialogs as modal floating panes | Host | 3.7 |
-| About | as LexPen's, with the credit to Reinier | Host | 3.7 |
-| Projects | window layouts, each with its repository | Panes | 3.8 |
-| Diff | LexPen's differ, the Diff pane, selected lines by text | Steering, Panes | 3.11 |
-| Syntax colours | CodeMirror 5 modes, extension map, LexPen's code colours | Themes and settings | 3.11 |
+| Diff | the Diff pane, selected lines by text (the differ and CodeMirror are in `web`) | -- | 3.11 |
+| Syntax colours | colouring in the Diff and Merge panes (modes, map and colours are in) | Diff | 3.11 |
 
 ## 3. Details
 
@@ -342,3 +343,34 @@ None.
   the command log).
 - `SteeringTests` on `FakeRepository` (no git), including Subversion's capability row; `SteeringModelTests` for the
   graph, the merge model and `TextBytes`; `LayerGuardTests` as 3.9.
+
+### 6.5 Host (web side), themes, About
+
+- The window page is Foldex's framework, trimmed: docking and floating, every pane a page in a frame (or in a window
+  of its own), the layout kept with the project, ribbon, keys, actions and F1, Settings, Manage projects, the Log, the
+  status line, the sun/moon switch. `panes.js` holds the pane kinds and who follows whom; a pane says what it focuses
+  (`focus`) and its followers get it (`follow`), kept with the layout and given again when a page loads.
+- `repo.js` is what a pane page asks the host with (`ask`, `repo`), straight to the host, docked or floating; every
+  pane gets the repository state (`repo`) when it is ready and after every change.
+- One-command actions (fetch, pull, push, sync, refresh, ...) run from the window and show their notice in the status
+  line; the others go to the pane of their kind (`action`), opening it. An action whose capability is off is hidden
+  from the ribbon, F1 and keys; repository actions are off while no repository is open, and the window shows a start
+  view (Open, Clone, New, Recent).
+- The shipped layout: History in the center with Commit, Commit files and Diff under it; Changes at the left with
+  Branches and Stashes as tabs; a second Diff, following Changes, as a tab behind the first, coming forward when a file
+  is focused in Changes ("Diff follows Commit files or Changes"). The Log is hidden (its button is on the status line);
+  Merge opens floating; Pull request as a tab beside History.
+- Only the window's `ignoreActivationClick` is kept; Foldex's per-pane variants (root / child) are left out.
+  Repository > Remotes is a menu (Copy URL, Remove, Add), not a dialog.
+- Themes: Foldex's set, with added, deleted, modified, conflict, the label pills, the banner, seven graph lanes and
+  LexPen's code colours in `dark` and `light` (`black` has them through its base). GitM8's settings: recent
+  repositories from the projects, `sideBySideDiff`, the theme mode; column widths wait for the History page.
+- Syntax colours: LexPen's packs name a CodeMirror mode for seven languages only (C#, JavaScript, JSON, Markdown,
+  PowerShell, XML, YAML); LexPen colours the others with its own rules, which Commix does not take over. Those packs
+  get CodeMirror's own mode for their language instead (C/C++, Java, Python, SQL, Pascal, CSS, HTML, shell, Ruby,
+  Perl, PHP, VB, VBScript), so their files are coloured too. `web\vendor\codemirror.js` is CodeMirror 5.65.21 (the
+  npm package, its SHA-1 checked against the registry's): the core, runmode and those modes.
+- Tried in the app over CDP against a scratch repository: no console errors, every pane's frame loads and gets the
+  state, following, ribbon / keys / F1, hidden actions, the Log filling, floating and docking back, the layout after
+  a restart, reset layout, About, the start view. A window restored at start now counts as its repository's window
+  before its page opened it (a launch with that folder made a second window).
