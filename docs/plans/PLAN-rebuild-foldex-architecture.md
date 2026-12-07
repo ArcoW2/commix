@@ -1,8 +1,9 @@
 # Plan 01: GitM8 rebuilt the Foldex way
 
-Status: not started; see Status.
+Status: partly executed; see Status.
 
 - 2026-12-07: draft.
+- 2026-12-07: partly executed: repository, contracts, providers, steering, tests, docs.
 
 Lives in the new project, Commix (`D:\prive\SynologyDrive\Projects\commix`); GitM8 is at `D:\Projects\GitM8`.
 
@@ -37,24 +38,27 @@ as LexPen has them. Nothing in GitM8 is changed; Commix only copies from it.
 
 ### Built
 
+| Part | What | Reference |
+|---|---|---|
+| Repository | this plan as the first commit; Foldex's layout | 3.1; 6.1 |
+| Contracts | the models, the provider and hosting contracts, capabilities | 3.3; 6.2 |
+| Git provider | execution: GitM8's `git.exe` code behind the contract | 3.3; 6.2 |
+| Azure DevOps provider | GitM8's Azure DevOps client behind the hosting contract | 3.3; 6.2 |
+| Steering | sequences of work, graph layout, merge model, pane state; answers the pages' messages | 3.3; 6.3 |
+| Tests | a tests project from the start; the fake provider | 3.9; 6.4 |
+| Docs | README, CLAUDE.md, plans skill | 3.10; 6.1 |
+
 ### Not yet built
 
 | Part | What | Waits for | Reference |
 |---|---|---|---|
-| Repository | this plan as the first commit; Foldex's layout | -- | 3.1 |
-| Host | Foldex's host, trimmed: single instance, pages, panes, data folder, settings | Repository | 3.2 |
-| Contracts | the models, the provider and hosting contracts, capabilities | Repository | 3.3 |
-| Git provider | execution: GitM8's `git.exe` code behind the contract | Contracts | 3.3 |
-| Azure DevOps provider | GitM8's Azure DevOps client behind the hosting contract | Contracts | 3.3 |
-| Steering | sequences of work, graph layout, merge model, pane state; answers the pages' messages | Contracts, Host | 3.3 |
+| Host | Foldex's host, trimmed: built on the C# side (6.3); the window page's framework (docking, layout, ribbon, keys, F1, settings, projects, log) | -- | 3.2 |
 | Panes | every GitM8 view as a pane; which follow which | Steering, Git provider | 3.4 |
 | Ribbon, actions, keys | GitM8's menus and buttons as actions; `ribbon.json`, `keys.json`, F1 | Panes | 3.5 |
 | Themes and settings | Foldex's themes and settings window; GitM8's settings mapped | Host | 3.6 |
 | Dialogs | GitM8's dialogs as modal floating panes | Host | 3.7 |
 | About | as LexPen's, with the credit to Reinier | Host | 3.7 |
 | Projects | window layouts, each with its repository | Panes | 3.8 |
-| Tests | a tests project from the start; the fake provider | Repository | 3.9 |
-| Docs | README, CLAUDE.md, plans skill | Repository | 3.10 |
 | Diff | LexPen's differ, the Diff pane, selected lines by text | Steering, Panes | 3.11 |
 | Syntax colours | CodeMirror 5 modes, extension map, LexPen's code colours | Themes and settings | 3.11 |
 
@@ -103,7 +107,7 @@ Git's words are used in every layer; what stays in the provider is how Git does 
 - `Commix.Hosting.AzureDevOps`: the hosting provider. References Contracts only.
 - `Commix.Steering`: references Contracts only; it cannot reach a provider type.
 - `Commix` (host and `web`): references Steering and Contracts; it references the providers for one thing, choosing
-  and creating them when a repository opens (`ProviderRegistry`: the folder has `.git` -> Git provider).
+  and creating them when a repository opens (`AppHost.ProviderFor`: the folder has `.git` -> Git provider).
 
 **The contract.** Git-oriented: its words are Git's (commit, branch, tag, remote, merge, rebase, cherry-pick, stash,
 fetch, pull, push). What it never carries is Git's mechanics: command lines, output formats, `refs/heads/` paths, the
@@ -235,7 +239,7 @@ repository per window (3.4), so one per project.
 - Steering against a fake provider in the tests (no `git.exe`): sync, continue / abort, graph layout, merge model,
   and hidden actions when a capability is off (the fake set to Subversion's row). This is the split's own test: if
   steering needs Git to pass, the line is in the wrong place.
-- A guard: no provider type and no git command line outside `Commix.Vcs.Git` and `ProviderRegistry`.
+- A guard: no provider type and no git command line outside `Commix.Vcs.Git` and `AppHost`.
 - In-app (CDP): the Diff pane's hunks and character marks; stage, unstage and discard of selected lines against a
   scratch repository, the result checked with `git diff --cached`; a stale index text refused; syntax colours on a
   `.cs` file.
@@ -285,3 +289,56 @@ token colours: the theme's code colours (3.6). The diff tints and character mark
 ## 4. Open questions
 
 None.
+
+## 6. As built
+
+### 6.1 Repository and docs
+
+- The host is `src\Commix` (`Commix.csproj`), beside `src\Commix.Contracts`, `src\Commix.Vcs.Git`,
+  `src\Commix.Hosting.AzureDevOps` and `src\Commix.Steering`; `Commix.sln` at the top. `dotnet sln add` put projects
+  in the wrong solution folder and dropped one; the solution file was written by hand.
+- GitM8's files were copied in one commit (`bbb0459`) and adapted in the next (`82baffa`), as 3.1 says.
+- `.claude/skills/plans` is Foldex's without its `xplorer2-features.md` rule. README and CLAUDE.md as 3.10; the README
+  describes the app as the plan has it, built or not.
+- No icon yet: the exe has Windows' default one.
+
+### 6.2 Contracts and providers
+
+- The contract is as 3.3, plus three things the build showed were Git's mechanics left above it: history of a branch
+  by `Ref` (not a revision string), `GetIncomingAsync` and `GetOutgoingAsync` of a branch (GitM8 built `a..b` ranges
+  with `refs/remotes/` names in its window), and `Watch` (GitM8's watcher skipped `.git\objects` and lock files: the
+  provider decides what is worth a refresh).
+- `TextBytes` in Contracts: bytes to text and back, keeping UTF-8 or Latin-1, a byte order mark and the line ending.
+  The provider uses it to read texts and to write an index text as the index had it; steering to write a working file
+  or a merge result as the file had it.
+- File text comes through `git cat-file --filters`, so a committed or staged text compares line for line with the
+  working file under `core.autocrlf`; an index text is written with `git hash-object -w --stdin --path=` (the clean
+  filters, as `git add`) and `git update-index --cacheinfo`, keeping the mode (`100644` for a new file).
+- GitM8's `MergeDocument` was split: running `git merge-file --diff3` and splitting its output is `GitConflict` in the
+  provider; the model (`MergeDocument`: segments, conflicts, the result, markers, encoding back) is steering's.
+- Azure DevOps: `AdoClient` implements `IHosting`; it gets the credential through the contract
+  (`GetCredentialAsync`, `git credential fill` in the provider). Its models moved to Contracts.
+
+### 6.3 Steering and host (C# side)
+
+- `Session` (one per window) holds what GitM8's MainWindow did beside its UI: the operations and their sequences
+  (sync = pull then push; commit with everything staged when nothing is, the merge's message, work items appended,
+  then push or sync; push publishing a branch without upstream and offering its pull request), the history with its
+  graph, labels, incoming and outgoing, the diff texts by the table of 3.11, selected lines by text with a check that
+  the shown text is still there, saving a merge, pull requests. One command at a time; every command refreshes.
+- What needs the user (a branch not fully merged) comes back as a `Notice` with a `Failure`; the page asks and sends
+  it again. Steering shows nothing itself.
+- `SessionMessages` maps the pages' `{ op: "repo", cmd, ... }` onto the session; the host passes them unread.
+- `MergeRow` (a WPF view model) is not taken over: it belongs to the Merge page.
+- Host: Foldex's files trimmed as 3.2 lists; `ProjectStore` keeps a window's repository where Foldex kept its virtual
+  desktop, and the last closed unnamed project per repository (Foldex: per desktop); Recent comes from the projects.
+  Opening a repository that is open already brings its window forward; one closed before opens with its last layout.
+
+### 6.4 Tests
+
+- `GitProviderTests` against scratch repositories (status, stage / unstage, file text at a commit / the index / the
+  working folder, `SetIndexText` with CRLF and for a new file, commit / amend, branches / tags / not merged, commit
+  details with a rename, stash, conflict regions and abort, take side, incoming / outgoing against a real upstream,
+  the command log).
+- `SteeringTests` on `FakeRepository` (no git), including Subversion's capability row; `SteeringModelTests` for the
+  graph, the merge model and `TextBytes`; `LayerGuardTests` as 3.9.
