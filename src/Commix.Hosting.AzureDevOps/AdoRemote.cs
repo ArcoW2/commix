@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace GitM8;
+namespace Commix.Hosting.AzureDevOps;
 
 /// <summary>The Azure DevOps organization, project and repository a git remote URL points at.</summary>
 internal sealed record AdoRemote(string Organization, string Project, string Repository, string CredentialHost, string CredentialPath, string? UserName)

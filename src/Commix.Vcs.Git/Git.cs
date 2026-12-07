@@ -1,8 +1,7 @@
 using System.Diagnostics;
-using System.IO;
 using System.Text;
 
-namespace GitM8;
+namespace Commix.Vcs.Git;
 
 /// <summary>Outcome of one git invocation.</summary>
 internal sealed record GitResult(int ExitCode, string Output, string Error)
@@ -13,13 +12,53 @@ internal sealed record GitResult(int ExitCode, string Output, string Error)
     public string Message => string.IsNullOrWhiteSpace(Error) ? Output.Trim() : Error.Trim();
 }
 
-/// <summary>Runs git.exe.</summary>
+/// <summary>Runs git.exe. The only place in Commix that starts it (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3).</summary>
 internal static class Git
 {
     private static readonly string[] _fixedArguments = ["-c", "core.quotepath=false", "-c", "color.ui=false"];
 
     /// <summary>Runs git and captures its output. <paramref name="progress"/> receives stderr lines as they arrive, on a background thread.</summary>
     public static async Task<GitResult> RunAsync(string? workingDirectory, IEnumerable<string> arguments, string? stdin = null, Action<string>? progress = null)
+    {
+        using var process = Start(workingDirectory, arguments);
+        var outputTask = process.StandardOutput.ReadToEndAsync();
+        var errorTask = ReadErrorAsync(process.StandardError, progress);
+        if (stdin is not null)
+        {
+            await process.StandardInput.WriteAsync(stdin).ConfigureAwait(false);
+        }
+
+        process.StandardInput.Close();
+        var output = await outputTask.ConfigureAwait(false);
+        var error = await errorTask.ConfigureAwait(false);
+        await process.WaitForExitAsync().ConfigureAwait(false);
+        return new GitResult(process.ExitCode, output, error);
+    }
+
+    /// <summary>Runs git with bytes in and out, because decoding would lose the byte order mark and the encoding.</summary>
+    public static async Task<(int ExitCode, byte[] Output, string Error)> RunBytesAsync(string workingDirectory, IEnumerable<string> arguments, byte[]? stdin = null)
+    {
+        using var process = Start(workingDirectory, arguments);
+        var errorTask = process.StandardError.ReadToEndAsync();
+        using var output = new MemoryStream();
+        var outputTask = process.StandardOutput.BaseStream.CopyToAsync(output);
+        if (stdin is not null)
+        {
+            await process.StandardInput.BaseStream.WriteAsync(stdin).ConfigureAwait(false);
+        }
+
+        process.StandardInput.Close();
+        await outputTask.ConfigureAwait(false);
+        var error = await errorTask.ConfigureAwait(false);
+        await process.WaitForExitAsync().ConfigureAwait(false);
+        return (process.ExitCode, output.ToArray(), error);
+    }
+
+    /// <summary>The command line as the Log pane shows it.</summary>
+    public static string Describe(IEnumerable<string> arguments) =>
+        "git " + string.Join(' ', arguments.Select(argument => argument.Length == 0 || argument.Contains(' ') ? $"\"{argument}\"" : argument));
+
+    private static Process Start(string? workingDirectory, IEnumerable<string> arguments)
     {
         var startInfo = new ProcessStartInfo("git")
         {
@@ -43,20 +82,7 @@ internal static class Git
         startInfo.Environment["GIT_TERMINAL_PROMPT"] = "0";
         startInfo.Environment["GIT_EDITOR"] = "true";
         startInfo.Environment["GIT_OPTIONAL_LOCKS"] = "0";
-
-        using var process = Process.Start(startInfo)!;
-        var outputTask = process.StandardOutput.ReadToEndAsync();
-        var errorTask = ReadErrorAsync(process.StandardError, progress);
-        if (stdin is not null)
-        {
-            await process.StandardInput.WriteAsync(stdin).ConfigureAwait(false);
-        }
-
-        process.StandardInput.Close();
-        var output = await outputTask.ConfigureAwait(false);
-        var error = await errorTask.ConfigureAwait(false);
-        await process.WaitForExitAsync().ConfigureAwait(false);
-        return new GitResult(process.ExitCode, output, error);
+        return Process.Start(startInfo)!;
     }
 
     private static async Task<string> ReadErrorAsync(StreamReader reader, Action<string>? progress)

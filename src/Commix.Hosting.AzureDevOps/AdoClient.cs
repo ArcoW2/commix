@@ -3,39 +3,12 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using Commix.Contracts;
 
-namespace GitM8;
-
-/// <summary>A pull request as shown in a list.</summary>
-internal sealed record PullRequest(int Id, string Title, string CreatedBy, string SourceBranch, string TargetBranch, bool IsDraft, string WebUrl);
-
-/// <summary>A work item as shown in a list.</summary>
-internal sealed record WorkItem(int Id, string Title, string Type, string State);
-
-/// <summary>A reviewer of a pull request and the vote they cast.</summary>
-internal sealed record PullRequestReviewer(string Name, int Vote, bool IsRequired)
-{
-    public string VoteText => Vote switch
-    {
-        10 => "Approved",
-        5 => "Approved with suggestions",
-        -5 => "Waiting for author",
-        -10 => "Rejected",
-        _ => "No vote"
-    };
-}
-
-/// <summary>One comment of a pull request thread.</summary>
-internal sealed record PullRequestComment(string Author, string Content, DateTime? Published);
-
-/// <summary>A discussion on a pull request; <see cref="FilePath"/> is set when it is attached to a file.</summary>
-internal sealed record PullRequestThread(string Status, string? FilePath, List<PullRequestComment> Comments);
-
-/// <summary>Everything the details window shows about one pull request, apart from its threads.</summary>
-internal sealed record PullRequestDetails(PullRequest PullRequest, string Status, string Description, DateTime? Created, List<PullRequestReviewer> Reviewers);
+namespace Commix.Hosting.AzureDevOps;
 
 /// <summary>Talks to the Azure DevOps REST API for the repository behind a git remote, with the credential git already has.</summary>
-internal sealed class AdoClient
+internal sealed class AdoClient : IHosting
 {
     private const string ApiVersion = "api-version=7.1";
     private const string WorkItemFields = "System.Id,System.Title,System.WorkItemType,System.State";
@@ -78,7 +51,7 @@ internal sealed class AdoClient
     public string WebUrl { get; }
 
     /// <summary>Returns null when the default remote is not an Azure DevOps remote or no credential is available.</summary>
-    public static async Task<AdoClient?> TryCreateAsync(GitRepo repo)
+    public static async Task<AdoClient?> TryCreateAsync(IRepository repo)
     {
         var remote = await repo.GetDefaultRemoteAsync().ConfigureAwait(false);
         if (remote is null)
@@ -92,40 +65,20 @@ internal sealed class AdoClient
             return null;
         }
 
-        // Git Credential Manager answers this, so the sign-in the user already did for git is reused.
-        var input = new StringBuilder();
-        input.Append("protocol=https\n");
-        input.Append($"host={adoRemote.CredentialHost}\n");
-        input.Append($"path={adoRemote.CredentialPath}\n");
-        if (adoRemote.UserName is not null)
-        {
-            input.Append($"username={adoRemote.UserName}\n");
-        }
-
-        input.Append('\n');
-        var result = await repo.RunArgsAsync(["credential", "fill"], input.ToString()).ConfigureAwait(false);
-        if (!result.Ok)
-        {
-            return null;
-        }
-
-        var secret = result.Output.Split('\n')
-            .Select(line => line.TrimEnd('\r'))
-            .Where(line => line.StartsWith("password=", StringComparison.Ordinal))
-            .Select(line => line["password=".Length..])
-            .FirstOrDefault();
+        // The credential the repository already has, so the sign-in the user already did is reused.
+        var secret = await repo.GetCredentialAsync(adoRemote.CredentialHost, adoRemote.CredentialPath, adoRemote.UserName).ConfigureAwait(false);
         return string.IsNullOrEmpty(secret) ? null : new AdoClient(adoRemote, remote, secret);
     }
 
     /// <summary>Active pull requests of this repository, newest first.</summary>
-    public async Task<List<PullRequest>> GetPullRequestsAsync()
+    public async Task<IReadOnlyList<PullRequest>> GetPullRequestsAsync()
     {
         var root = await SendAsync(HttpMethod.Get, $"{_repositoryUrl}/pullrequests?searchCriteria.status=active").ConfigureAwait(false);
         return [.. Items(root, "value").Select(ToPullRequest).OrderByDescending(pullRequest => pullRequest.Id)];
     }
 
     /// <summary>Active pull requests whose source is <paramref name="sourceBranch"/>, newest first.</summary>
-    public async Task<List<PullRequest>> GetPullRequestsFromAsync(string sourceBranch)
+    public async Task<IReadOnlyList<PullRequest>> GetPullRequestsFromAsync(string sourceBranch)
     {
         var sourceRef = Uri.EscapeDataString($"refs/heads/{sourceBranch}");
         var root = await SendAsync(HttpMethod.Get, $"{_repositoryUrl}/pullrequests?searchCriteria.status=active&searchCriteria.sourceRefName={sourceRef}").ConfigureAwait(false);
@@ -150,9 +103,9 @@ internal sealed class AdoClient
         return ToPullRequest(root);
     }
 
-    public async Task<PullRequestDetails> GetPullRequestDetailsAsync(int pullRequestId)
+    public async Task<PullRequestDetails> GetPullRequestDetailsAsync(int id)
     {
-        var root = await SendAsync(HttpMethod.Get, $"{_repositoryUrl}/pullrequests/{pullRequestId}").ConfigureAwait(false);
+        var root = await SendAsync(HttpMethod.Get, $"{_repositoryUrl}/pullrequests/{id}").ConfigureAwait(false);
         var reviewers = Items(root, "reviewers")
             .Select(reviewer => new PullRequestReviewer(Text(reviewer, "displayName"), Number(reviewer, "vote"), Flag(reviewer, "isRequired")))
             .ToList();
@@ -160,9 +113,9 @@ internal sealed class AdoClient
     }
 
     /// <summary>Comment threads of a pull request, oldest first, without the threads the system wrote and without deleted comments.</summary>
-    public async Task<List<PullRequestThread>> GetPullRequestThreadsAsync(int pullRequestId)
+    public async Task<IReadOnlyList<PullRequestThread>> GetPullRequestThreadsAsync(int id)
     {
-        var root = await SendAsync(HttpMethod.Get, $"{_repositoryUrl}/pullrequests/{pullRequestId}/threads").ConfigureAwait(false);
+        var root = await SendAsync(HttpMethod.Get, $"{_repositoryUrl}/pullrequests/{id}/threads").ConfigureAwait(false);
         var threads = new List<PullRequestThread>();
         foreach (var thread in Items(root, "value"))
         {
@@ -188,11 +141,11 @@ internal sealed class AdoClient
     }
 
     /// <summary>Work items of this project assigned to me that are not closed, removed or done; most recently changed first, at most 50.</summary>
-    public Task<List<WorkItem>> GetMyWorkItemsAsync() => QueryWorkItemsAsync(
-        "[System.AssignedTo] = @Me AND [System.State] NOT IN ('Closed', 'Removed', 'Done')");
+    public async Task<IReadOnlyList<WorkItem>> GetMyWorkItemsAsync() => await QueryWorkItemsAsync(
+        "[System.AssignedTo] = @Me AND [System.State] NOT IN ('Closed', 'Removed', 'Done')").ConfigureAwait(false);
 
     /// <summary>Numeric text looks up one work item by id; any other text finds work items of this project whose title contains it.</summary>
-    public async Task<List<WorkItem>> SearchWorkItemsAsync(string text)
+    public async Task<IReadOnlyList<WorkItem>> SearchWorkItemsAsync(string text)
     {
         text = text.Trim();
         if (text.Length == 0)
@@ -325,7 +278,7 @@ internal sealed class AdoClient
         // Redirects are not followed: a redirect here always leads to the interactive sign-in page.
         var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(30) };
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("GitM8", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Commix", "1.0"));
         return client;
     }
 
