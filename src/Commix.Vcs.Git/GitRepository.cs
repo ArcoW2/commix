@@ -33,6 +33,47 @@ internal sealed class GitRepository(string root, string gitDirectory) : IReposit
         return result.Ok && lines.Length == 2 ? new GitRepository(Path.GetFullPath(lines[0]), Path.GetFullPath(lines[1])) : null;
     }
 
+    public IDisposable Watch(Action changed)
+    {
+        var watchers = new List<FileSystemWatcher>();
+        foreach (var directory in new[] { Root, GitDirectory }.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var watcher = new FileSystemWatcher(directory) { IncludeSubdirectories = true, InternalBufferSize = 64 * 1024 };
+            void OnChange(object sender, FileSystemEventArgs e)
+            {
+                // Lock files and the object store change constantly during git's own work and say nothing new.
+                if (e.FullPath.EndsWith(".lock", StringComparison.Ordinal)
+                    || e.FullPath.Contains($"{Path.DirectorySeparatorChar}objects{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
+                    && e.FullPath.StartsWith(GitDirectory, StringComparison.OrdinalIgnoreCase))
+                {
+                    return;
+                }
+
+                changed();
+            }
+
+            watcher.Changed += OnChange;
+            watcher.Created += OnChange;
+            watcher.Deleted += OnChange;
+            watcher.Renamed += (sender, e) => OnChange(sender, e);
+            watcher.EnableRaisingEvents = true;
+            watchers.Add(watcher);
+        }
+
+        return new Watchers(watchers);
+    }
+
+    private sealed class Watchers(List<FileSystemWatcher> watchers) : IDisposable
+    {
+        public void Dispose()
+        {
+            foreach (var watcher in watchers)
+            {
+                watcher.Dispose();
+            }
+        }
+    }
+
     private Task<GitResult> RunAsync(params string[] arguments) => RunArgsAsync(arguments);
 
     private Task<GitResult> RunArgsAsync(IReadOnlyList<string> arguments, string? stdin = null, IProgress<string>? progress = null)
@@ -180,7 +221,31 @@ internal sealed class GitRepository(string root, string gitDirectory) : IReposit
         return int.Parse(digits);
     }
 
-    public async Task<IReadOnlyList<Commit>> GetLogAsync(string? revision, int maxCount, bool firstParent)
+    public Task<IReadOnlyList<Commit>> GetLogAsync(Ref? reference, int maxCount, bool firstParent) =>
+        LogAsync(reference is null ? "HEAD" : FullName(reference), maxCount, firstParent);
+
+    public Task<IReadOnlyList<Commit>> GetIncomingAsync(Ref branch, int maxCount) =>
+        branch.Upstream.Length == 0
+            ? Task.FromResult<IReadOnlyList<Commit>>([])
+            : LogAsync($"{FullName(branch)}..refs/remotes/{branch.Upstream}", maxCount, false);
+
+    public async Task<IReadOnlySet<string>> GetOutgoingAsync(Ref branch)
+    {
+        var result = branch.Upstream.Length > 0 && !branch.IsGone
+            ? await RunAsync("rev-list", $"refs/remotes/{branch.Upstream}..{FullName(branch)}").ConfigureAwait(false)
+            : await RunAsync("rev-list", FullName(branch), "--not", "--remotes").ConfigureAwait(false);
+        return result.Ok ? result.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).ToHashSet() : new HashSet<string>();
+    }
+
+    private static string FullName(Ref reference) => reference.Kind switch
+    {
+        RefKind.Branch => $"refs/heads/{reference.Name}",
+        RefKind.RemoteBranch => $"refs/remotes/{reference.Name}",
+        _ => $"refs/tags/{reference.Name}"
+    };
+
+    /// <summary>Reads history in date order. <paramref name="revision"/> may be a ref, a commit id or a range.</summary>
+    private async Task<IReadOnlyList<Commit>> LogAsync(string revision, int maxCount, bool firstParent)
     {
         List<string> arguments = ["log", "--date-order", "-n", maxCount.ToString(), LogFormat];
         if (firstParent)
@@ -188,7 +253,7 @@ internal sealed class GitRepository(string root, string gitDirectory) : IReposit
             arguments.Add("--first-parent");
         }
 
-        arguments.Add(revision ?? "HEAD");
+        arguments.Add(revision);
         arguments.Add("--");
         var result = await RunArgsAsync(arguments).ConfigureAwait(false);
         var rows = new List<Commit>();
@@ -210,12 +275,6 @@ internal sealed class GitRepository(string root, string gitDirectory) : IReposit
         }
 
         return rows;
-    }
-
-    public async Task<IReadOnlySet<string>> GetUnpushedAsync(string revision)
-    {
-        var result = await RunAsync("rev-list", revision, "--not", "--remotes").ConfigureAwait(false);
-        return result.Ok ? result.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).ToHashSet() : new HashSet<string>();
     }
 
     public async Task<CommitDetails?> GetCommitAsync(string id)

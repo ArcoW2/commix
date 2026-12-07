@@ -28,18 +28,25 @@ public interface IRepository
     /// <summary>Every command the provider runs, as text, for the Log pane.</summary>
     event Action<string>? CommandRun;
 
+    /// <summary>Calls <paramref name="changed"/> (on a background thread, often several times in a row) when the
+    /// working folder or the repository changes in a way worth a refresh; disposing stops it.</summary>
+    IDisposable Watch(Action changed);
+
     // ---------- Reading ----------
 
     Task<RepoStatus> GetStatusAsync();
 
     Task<IReadOnlyList<Ref>> GetRefsAsync();
 
-    /// <summary>History in date order, newest first. <paramref name="revision"/>: a branch, a commit or a range; null:
-    /// what is checked out.</summary>
-    Task<IReadOnlyList<Commit>> GetLogAsync(string? revision, int maxCount, bool firstParent);
+    /// <summary>History in date order, newest first: of <paramref name="reference"/>, or of what is checked out (null).</summary>
+    Task<IReadOnlyList<Commit>> GetLogAsync(Ref? reference, int maxCount, bool firstParent);
 
-    /// <summary>The ids of the commits of <paramref name="revision"/> that no remote branch has.</summary>
-    Task<IReadOnlySet<string>> GetUnpushedAsync(string revision);
+    /// <summary>The commits of a branch's upstream that the branch does not have yet, newest first.</summary>
+    Task<IReadOnlyList<Commit>> GetIncomingAsync(Ref branch, int maxCount);
+
+    /// <summary>The ids of a branch's commits its upstream does not have; without an upstream, the ones no remote
+    /// branch has.</summary>
+    Task<IReadOnlySet<string>> GetOutgoingAsync(Ref branch);
 
     Task<CommitDetails?> GetCommitAsync(string id);
 

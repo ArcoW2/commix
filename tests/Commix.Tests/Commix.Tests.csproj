@@ -21,6 +21,14 @@
     <ProjectReference Include="..\..\src\Commix.Vcs.Git\Commix.Vcs.Git.csproj" />
     <ProjectReference Include="..\..\src\Commix.Hosting.AzureDevOps\Commix.Hosting.AzureDevOps.csproj" />
     <ProjectReference Include="..\..\src\Commix.Steering\Commix.Steering.csproj" />
+    <ProjectReference Include="..\..\src\Commix\Commix.csproj" />
   </ItemGroup>
+
+  <!-- As in Commix.csproj: the WebView2 package also references its WPF control, which is not used. -->
+  <Target Name="DropWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
 
 </Project>
