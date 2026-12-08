@@ -28,6 +28,7 @@ public static class SessionMessages
         ["stashes"] = ToJson(s.Stashes),
         ["capabilities"] = ToJson(s.Capabilities),
         ["busy"] = s.Busy,
+        ["preferredTargets"] = ToJson(Session.PreferredTargets),
     };
 
     static string Text(JsonObject m, string name) => m[name]?.GetValue<string>() ?? "";

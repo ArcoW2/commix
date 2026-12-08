@@ -321,9 +321,10 @@ async function operation(what) {
 
 // ---------- Work items linked to the commit ----------
 
-// The hook for a work item picker (the Pull request pane's, later): items as [{ id, title }] or ids, added to those
-// linked to the next commit. It can come as a message of the window ({ kind: 'workItems', items }), as what this pane
-// follows ({ workItems }), or from Link work items (workItems.link), which asks for ids meanwhile.
+// Work items linked to the next commit: items as [{ id, title }] or ids, added to those linked. They can come as a
+// message of the window ({ kind: 'workItems', items }), as what this pane follows ({ workItems }), or from Link work
+// items (workItems.link): the Pull request pane's work item picker (pullrequestworkitems.html) in a modal window of its
+// own, on openForm's mechanism (changeskit.js: it gets this page's look when ready, its status lines come here).
 function changesLinkWorkItems(items) {
   for (const item of items ?? []) {
     const w = typeof item === 'object' ? { id: Number(item.id), title: item.title ?? '' } : { id: Number(item), title: '' };
@@ -337,11 +338,14 @@ function changesLinkWorkItems(items) {
 paneHandlers.workItems = m => changesLinkWorkItems(m.items);
 
 async function askWorkItems() {
-  const v = await openForm('Link work items', {
-    text: 'Work items linked to the next commit ("Related work items" in its message).', ok: 'Link',
-    fields: [{ id: 'ids', label: 'Work item ids (separated by spaces or commas)', required: true, placeholder: '1234, 5678' }],
-  });
-  if (v) changesLinkWorkItems(v.ids.split(/[\s,;#]+/).filter(Boolean));
+  const id = `dialog:changes:${Date.now().toString(36)}:${++formSerial}`;
+  formWindows.set(id, { what: 'workItems' });
+  try {
+    const answer = await ask('dialogOpen', { pane: id, page: 'pullrequestworkitems.html', title: 'Link work items', modal: true });
+    if (Array.isArray(answer.value)) changesLinkWorkItems(answer.value);
+  } finally {
+    formWindows.delete(id);
+  }
 }
 
 function drawWorkItems() {

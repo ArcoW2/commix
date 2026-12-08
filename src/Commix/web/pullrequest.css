@@ -1,0 +1,57 @@
+/* The Pull request pane and its dialogs (pullrequest.js, pullrequestdialog.js, pullrequestworkitems.js), after
+   changes.css: the list of pull requests over the focused one's details; the dialogs' fields, the work item list. */
+
+/* The pane: the list takes what it needs up to a part of the pane, the details the rest. */
+.pr-list.ck-list { flex: 0 1 auto; max-height: 40%; min-height: 3em; border-bottom: 1px solid var(--border); }
+.pr-details { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px 12px; user-select: text; }
+.pr-error { color: var(--warning); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pr-details > .pr-error, .pr-details > .ck-message { padding: 8px 0; }
+
+/* A pull request's row: its id, title and Draft; under it who wants to merge what into what. */
+.ck-list .row.pr-row { flex-direction: column; align-items: stretch; gap: 0; padding-top: 3px; padding-bottom: 3px; }
+.pr-row-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pr-id { flex: none; color: var(--accent); }
+.pr-badge { flex: none; padding: 0 6px; border: 1px solid var(--border); border-radius: 8px; font-size: .85em; color: var(--fg-dim); }
+
+/* Its details: the title, what it is, its buttons; the sections. */
+.pr-head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.pr-title { font-size: 1.2em; font-weight: 600; overflow-wrap: anywhere; }
+.pr-sub { overflow-wrap: anywhere; }
+.pr-head .ck-line { flex-wrap: wrap; margin-top: 4px; }
+.pr-heading { font-weight: 600; margin: 14px 0 6px; }
+.pr-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pr-reviewer { display: flex; align-items: baseline; gap: 12px; padding: 1px 0; }
+.pr-vote { margin-left: auto; flex: none; }
+.pr-vote-approved { color: var(--added); }
+.pr-vote-waiting { color: var(--modified); }
+.pr-vote-rejected { color: var(--deleted); }
+.pr-vote-none { color: var(--fg-dim); }
+.pr-thread { border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; margin-bottom: 8px; background: var(--bg); }
+.pr-thread-caption { color: var(--fg-dim); font-family: Consolas, "Cascadia Mono", monospace; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-comment.pr-reply { margin: 8px 0 0 14px; }
+.pr-author { font-weight: 600; }
+.pr-date { font-weight: normal; margin-left: 8px; }
+
+/* The dialogs (modal windows of their own): fields under their labels, the work items as chips, a status line. */
+dialog.inline.ask.pr-create { width: 560px; }
+dialog.inline.ask.pr-picker { width: 620px; height: 440px; box-sizing: border-box; }
+dialog.inline.ask.pr-picker.fills { width: 100vw; height: 100vh; }
+.pr-picker form { height: 100%; }
+.pr-field { display: flex; flex-direction: column; gap: 3px; }
+.pr-field > input, .pr-field > select, .pr-field > textarea { box-sizing: border-box; width: 100%; }
+.pr-field > textarea { resize: vertical; min-height: 8em; }
+.pr-check { display: flex; align-items: center; gap: 6px; }
+.pr-status { color: var(--fg-dim); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.2em; }
+.pr-status.warn { color: var(--warning); }
+.pr-line { display: flex; align-items: center; gap: 6px; }
+.pr-line > input { flex: 1; min-width: 0; }
+.pr-dialog-button { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, var(--bg-bar, var(--bg)));
+  border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); border-radius: 4px; padding: 3px 12px; cursor: pointer; font: inherit; }
+.pr-dialog-button:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 18%, var(--bg-bar, var(--bg))); }
+.pr-dialog-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pr-dialog-button:disabled { opacity: .45; cursor: default; }
+
+/* The work item picker's list: the id, the title, the type and state. */
+.pr-items.ck-list { flex: 1; min-height: 120px; border: 1px solid var(--border); border-radius: 3px; background: var(--bg-side, var(--bg)); padding: 2px 0; }
+.pr-items .row .pr-id { width: 4.5em; }
+.pr-items .row .ck-detail { margin-left: auto; padding-left: 12px; }

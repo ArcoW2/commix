@@ -4,19 +4,35 @@
   <meta charset="utf-8">
   <title>Pull request</title>
   <link rel="icon" href="data:,">
-  <!-- The Pull request pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Pull request pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's PullRequestWindow and the
+       pull requests in its tree): the repository's active pull requests, the focused one's details under them
+       (status, description, reviewers and their votes, the comment threads), Open in browser, Check out the source
+       branch, New pull request (pullrequestdialog.html). -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="changes.css">
+  <link rel="stylesheet" href="pullrequest.css">
   <script src="menu.js" defer></script>
+  <script src="dates.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="changeskit.js" defer></script>
+  <script src="pullrequestkit.js" defer></script>
+  <script src="pullrequest.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Pull request</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div class="ck-page">
+    <div class="ck-message ck-hidden" id="none">No repository.</div>
+    <div class="ck-top" id="top">
+      <div class="ck-line">
+        <span class="ck-name ck-grow ck-dim" id="where"></span>
+        <button type="button" class="ck-push" id="refresh" title="The pull requests read again">Refresh</button>
+        <button type="button" class="ck-push ck-main" id="new" title="A pull request from a branch">New pull request</button>
+      </div>
+      <div class="pr-error ck-hidden" id="error"></div>
+    </div>
+    <div class="pr-list" id="list"></div>
+    <div class="pr-details ck-hidden" id="details"></div>
   </div>
 </body>
 </html>
