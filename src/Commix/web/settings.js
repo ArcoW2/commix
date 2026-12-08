@@ -45,18 +45,28 @@ function control(def) {
     const box = document.createElement('span');
     box.className = 'st-range';
     const input = Object.assign(document.createElement('input'), { type: 'range', min, max, step });
-    const value = document.createElement('span');
-    value.className = 'st-range-value';
+    // As Imostra: the value in a box of its own, typed (min to max; written when the box is left or Enter, anything
+    // else puts the value back), and a double click on the slider back to the default.
+    const value = Object.assign(document.createElement('input'), { type: 'number', min, max, step, className: 'st-range-value' });
+    const unit = Object.assign(document.createElement('span'), { className: 'st-range-unit', textContent: (def.unit ?? '').trim() });
     let timer = 0;
     const apply = () => { clearTimeout(timer); timer = 0; set(def.name, +input.value); };
     input.addEventListener('input', () => {
-      value.textContent = input.value + def.unit;
+      value.value = input.value;
       clearTimeout(timer);
       timer = setTimeout(apply, SliderDelay);
     });
     input.addEventListener('change', () => { if (timer) apply(); });
-    box.append(input, value);
-    return { el: box, show: v => { input.value = v; value.textContent = input.value + def.unit; } };
+    input.addEventListener('dblclick', () => { clearTimeout(timer); timer = 0; set(def.name, look.settings.defaults[def.name]); });
+    value.addEventListener('change', () => {
+      const v = value.value.trim() === '' ? NaN : Number(value.value);
+      if (!Number.isFinite(v) || v < min || v > max) return void (value.value = input.value);
+      input.value = v;   // on its step
+      value.value = input.value;
+      set(def.name, +input.value);
+    });
+    box.append(input, value, unit);
+    return { el: box, show: v => { input.value = v; value.value = input.value; } };
   }
   // A text: written when the box is left or Enter.
   if (def.kind === 'text') {

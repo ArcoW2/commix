@@ -5,6 +5,8 @@
   "description": "yellow-green",
   "base": "dark",
   "colors": {
+    "hintBg": "#3d4037",
+    "hintFg": "#e2e8d2",
     "bg": "#1d2116",
     "bgSide": "#23281b",
     "bgBar": "#292f20",

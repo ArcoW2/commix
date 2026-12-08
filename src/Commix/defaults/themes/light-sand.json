@@ -5,6 +5,8 @@
   "description": "browner than parchment",
   "base": "light",
   "colors": {
+    "hintBg": "#e4ded5",
+    "hintFg": "#2b2219",
     "bg": "#f8f1e7",
     "bgSide": "#f0e7da",
     "bgBar": "#e9dece",

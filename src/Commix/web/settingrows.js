@@ -7,7 +7,7 @@
 
 // The tabs of the settings window, each with its groups in order: the app itself, the panes, what is in them.
 const SETTING_TABS = [
-  ['App', ['Theme', 'Fonts', 'Mouse', 'Ribbon', 'Status line']],
+  ['App', ['Theme', 'Fonts', 'Mouse', 'Hints', 'Ribbon', 'Status line']],
   ['Panes', ['Colours', 'Scrollbars']],
   ['Contents', ['Rows', 'Highlights', 'Dates', 'Diff']],
 ];
@@ -32,6 +32,20 @@ const SETTING_ROWS = [
   { tab: 'App', group: 'Status line', name: 'logDetail', kind: 'choice', title: 'Log',
     options: [['messages', 'Errors and messages'], ['commands', 'Also the commands run'], ['verbose', 'Verbose: also progress and more']],
     hint: 'What the Log pane shows. Errors and the messages Commix gives are always in it; the status line shows everything as before.' },
+  // As Imostra: hints drawn by the page (menu.js), moved from the pointer.
+  { tab: 'App', group: 'Hints', name: 'hintsShown', kind: 'toggle', title: 'Show hints',
+    hint: 'A hint shows when the mouse rests on a button, a field or an item; off: none at all.' },
+  { tab: 'App', group: 'Hints', name: 'hintTail', kind: 'toggle', title: 'Hint points to the mouse pointer',
+    hint: 'With an offset right or down, a small triangle joins the hint to the pointer; off: the hint alone.' },
+  { tab: 'App', group: 'Hints', name: 'hintOffsetX', kind: 'range', range: [-100, 100, 1], unit: 'px', title: 'Hint offset to the right',
+    hint: 'How far right of the mouse pointer a hint shows, so the pointer does not cover it; below 0: to the left.' },
+  { tab: 'App', group: 'Hints', name: 'hintOffsetY', kind: 'range', range: [-100, 100, 1], unit: 'px', title: 'Hint offset down',
+    hint: 'How far below the mouse pointer a hint shows; below 0: above it. With an offset right or down, a mark points from the hint to the pointer.' },
+  { tab: 'App', group: 'Hints', name: 'hintBorder', kind: 'choice', title: 'Hint border',
+    options: [['flat', 'Flat'], ['raised', 'Raised'], ['sunken', 'Sunken']],
+    hint: 'In the theme\'s accent colour; raised or sunken: lit from the side the light comes from.' },
+  { tab: 'App', group: 'Hints', name: 'hintLight', kind: 'range', range: [0, 355, 5], unit: ' degrees', title: 'Light from',
+    hint: 'Where the light on a raised or sunken border comes from, clockwise from the top: 315 is the top left.' },
   { tab: 'App', group: 'Fonts', name: 'appFont', kind: 'font', title: 'Window font',
     hint: 'The ribbon, the pane heads, the status line and this window.' },
   { tab: 'App', group: 'Mouse', name: 'ignoreActivationClick', kind: 'toggle', title: 'Ignore the first click on a window that is not in front',

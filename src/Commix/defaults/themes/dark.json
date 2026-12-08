@@ -4,6 +4,8 @@
   "name": "Dark",
   "description": "neutral grey",
   "colors": {
+    "hintBg": "#3e3e41",
+    "hintFg": "#d7dae0",
     "bg": "#1e1f22",
     "bgSide": "#25262a",
     "bgBar": "#2b2d31",

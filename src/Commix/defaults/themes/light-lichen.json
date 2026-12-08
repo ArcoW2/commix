@@ -5,6 +5,8 @@
   "description": "grey with a hint of blue and yellow",
   "base": "light",
   "colors": {
+    "hintBg": "#e0e0db",
+    "hintFg": "#20231e",
     "bg": "#f3f4ee",
     "bgSide": "#eaece4",
     "bgBar": "#e1e4da",

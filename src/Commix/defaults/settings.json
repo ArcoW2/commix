@@ -30,6 +30,12 @@
   "selectIntensity": 100,         // the other selected items' highlight, the same way
   "hoverIntensity": 100,          // the highlight under the mouse, the same way
   "ignoreActivationClick": true,  // a click on a window that is not in front only brings it to the front
+  "hintsShown": true,              // hints shown when the mouse rests on something (off: none)
+  "hintTail": true,                // a triangle from the hint to the mouse pointer (with an offset right or down)
+  "hintOffsetX": 10,               // px, -100 to 100: a hint shows this far right of the mouse pointer (below 0: left)
+  "hintOffsetY": 0,                // px, -100 to 100: and this far below it (below 0: above)
+  "hintBorder": "raised",          // a hint's border, in the theme's accent: "flat", "raised" or "sunken"
+  "hintLight": 315,                // degrees clockwise from the top: where the light on a raised or sunken border comes from
   "scrollbarsSlim": true,         // scrollbars drawn slim until the mouse is over their pane
   "scrollbarWidth": 12,           // px, 4 to 30: the vertical scrollbars' width
   "scrollbarHeight": 12,          // px, 4 to 30: the horizontal scrollbars' height

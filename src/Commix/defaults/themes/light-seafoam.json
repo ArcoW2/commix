@@ -5,6 +5,8 @@
   "description": "pale cool green",
   "base": "light",
   "colors": {
+    "hintBg": "#dee4e0",
+    "hintFg": "#172a1d",
     "bg": "#f1f8f3",
     "bgSide": "#e6f2ea",
     "bgBar": "#dcecdf",

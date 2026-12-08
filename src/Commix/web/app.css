@@ -12,6 +12,10 @@
   --hover: rgba(0, 0, 0, .06);
   --select: #b6d7ff;
   --warning: #9a6700;
+  /* As Imostra: a hint's own colours (menu.js), a theme's hintBg / hintFg: a little darker than the base (lighter on a
+     dark theme), each theme its own. */
+  --hint-bg: #ebebeb;
+  --hint-fg: #1f2328;
   --branch-0: #0969da;
   --branch-1: #cf222e;
   --branch-2: #1a7f37;
@@ -58,6 +62,8 @@
   --hover: rgba(255, 255, 255, .07);
   --select: #264f78;
   --warning: #d29922;
+  --hint-bg: #3e3e41;
+  --hint-fg: #d7dae0;
   --branch-0: #4fa3ff;
   --branch-1: #ff6b6b;
   --branch-2: #4cc76a;
@@ -1041,3 +1047,35 @@ body[data-inert] { pointer-events: none; }
 #start .start-recent button:hover { background: var(--hover); }
 #start .start-none { color: var(--fg-dim); padding: 3px 8px; }
 body.no-repository #panes { display: none; }
+
+/* As Imostra: a hint drawn by the page (menu.js hintShow): its own colours (the theme's hintBg, hintFg), its border in the
+   theme's accent, flat or raised / sunken as the settings hintBorder and hintLight say (look.js: --hint-bt, ...). */
+.page-hint {
+  position: fixed;
+  z-index: 1000;
+  max-width: 420px;
+  padding: 4px 8px;
+  background: var(--hint-bg);
+  color: var(--hint-fg);
+  border: 2px solid var(--accent);
+  border-color: var(--hint-bt, var(--accent)) var(--hint-br, var(--accent)) var(--hint-bb, var(--accent)) var(--hint-bl, var(--accent));
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  font-size: 12px;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.page-hint-tail {
+  position: fixed;
+  z-index: 1001;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.page-hint-tail path {
+  fill: var(--hint-bg);
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}

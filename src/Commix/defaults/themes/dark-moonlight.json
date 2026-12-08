@@ -5,6 +5,8 @@
   "description": "grey-blue, quieter than ocean",
   "base": "dark",
   "colors": {
+    "hintBg": "#3c3e43",
+    "hintFg": "#d9dee6",
     "bg": "#1c1f24",
     "bgSide": "#22262c",
     "bgBar": "#282c33",

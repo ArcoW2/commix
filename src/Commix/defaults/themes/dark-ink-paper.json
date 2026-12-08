@@ -5,6 +5,8 @@
   "description": "blue ink, yellow lines and highlights",
   "base": "dark",
   "colors": {
+    "hintBg": "#373c45",
+    "hintFg": "#d8e0ee",
     "bg": "#161c27",
     "bgSide": "#1b2230",
     "bgBar": "#202839",

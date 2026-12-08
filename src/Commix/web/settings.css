@@ -99,8 +99,8 @@
   accent-color: var(--accent);
 }
 
-.st-range-value {
-  min-width: 3.5em;
+.st-range input.st-range-value {   /* as Imostra: a box to type the value in */
+  width: 5em;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }

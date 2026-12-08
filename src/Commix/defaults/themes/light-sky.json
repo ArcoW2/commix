@@ -5,6 +5,8 @@
   "description": "cool blue",
   "base": "light",
   "colors": {
+    "hintBg": "#dfe2e8",
+    "hintFg": "#17212e",
     "bg": "#f2f6fc",
     "bgSide": "#e8eff9",
     "bgBar": "#dfe8f5",

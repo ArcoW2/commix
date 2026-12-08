@@ -5,6 +5,8 @@
   "description": "warm, like old paper",
   "base": "light",
   "colors": {
+    "hintBg": "#e7e2d4",
+    "hintFg": "#2b2618",
     "bg": "#fbf6e6",
     "bgSide": "#f4edd6",
     "bgBar": "#efe6c9",

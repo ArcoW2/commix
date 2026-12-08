@@ -5,6 +5,8 @@
   "description": "warm yellow, old paper at night",
   "base": "dark",
   "colors": {
+    "hintBg": "#413e35",
+    "hintFg": "#ece3cc",
     "bg": "#221e14",
     "bgSide": "#29241a",
     "bgBar": "#2f291d",

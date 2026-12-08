@@ -5,6 +5,8 @@
   "description": "green tint",
   "base": "dark",
   "colors": {
+    "hintBg": "#363f3a",
+    "hintFg": "#d6e8d9",
     "bg": "#15201a",
     "bgSide": "#1a2820",
     "bgBar": "#1f2e25",

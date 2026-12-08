@@ -26,6 +26,21 @@ function applyLook(settings, themes) {
   const barSize = (v, fallback) => `${Math.min(30, Math.max(4, Number(v) || fallback))}px`;
   root.style.setProperty('--scrollbar-w', barSize(settings.scrollbarWidth, 12));
   root.style.setProperty('--scrollbar-h', barSize(settings.scrollbarHeight, 12));
+  // As Imostra: where a hint shows from the mouse pointer (menu.js hintShow).
+  const hintOffset = v => `${Math.min(100, Math.max(-100, Number(v) || 0))}px`;
+  root.style.setProperty('--hint-dx', hintOffset(settings.hintOffsetX));
+  root.style.setProperty('--hint-dy', hintOffset(settings.hintOffsetY));
+  // As Imostra: hints at all, and the triangle to the pointer (menu.js hintShow).
+  root.dataset.hints = settings.hintsShown === false ? 'off' : 'on';
+  root.dataset.hintTail = settings.hintTail === false ? 'off' : 'on';
+  // As Imostra: the hint's border: flat in the accent, or raised / sunken: the sides facing the light (hintLight: where it
+  // comes from, degrees clockwise from the top) lighter and the others darker, or the other way round.
+  const bevel = ['raised', 'sunken'].includes(settings.hintBorder) ? settings.hintBorder : 'flat';
+  const sun = (Number(settings.hintLight ?? 315) || 0) * Math.PI / 180;
+  for (const [side, lit] of [['t', Math.cos(sun)], ['r', Math.sin(sun)], ['b', -Math.cos(sun)], ['l', -Math.sin(sun)]]) {
+    const d = bevel === 'flat' ? 0 : bevel === 'raised' ? lit : -lit, mix = Math.round(Math.abs(d) * 50);
+    root.style.setProperty(`--hint-b${side}`, mix < 1 ? 'var(--accent)' : `color-mix(in srgb, var(--accent), ${d > 0 ? 'white' : 'black'} ${mix}%)`);
+  }
   root.dataset.scrollbars = settings.scrollbarsSlim === false ? 'full' : 'slim';
   // Rows with stripes or lines (Foldex's plan 11 3.5): the text colour mixed in at rowLinesIntensity %.
   root.dataset.rowLines = ['stripes', 'lines'].includes(settings.rowLines) ? settings.rowLines : 'none';

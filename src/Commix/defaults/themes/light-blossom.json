@@ -5,6 +5,8 @@
   "description": "soft rose",
   "base": "light",
   "colors": {
+    "hintBg": "#e7dede",
+    "hintFg": "#2b1a1c",
     "bg": "#fbf1f1",
     "bgSide": "#f5e6e7",
     "bgBar": "#efdcde",

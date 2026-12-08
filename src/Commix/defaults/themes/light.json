@@ -4,6 +4,8 @@
   "name": "Light",
   "description": "neutral white",
   "colors": {
+    "hintBg": "#ebebeb",
+    "hintFg": "#1f2328",
     "bg": "#ffffff",
     "bgSide": "#f6f7f9",
     "bgBar": "#eef0f3",

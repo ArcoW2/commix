@@ -5,6 +5,8 @@
   "description": "pure black, brighter text",
   "base": "dark",
   "colors": {
+    "hintBg": "#242424",
+    "hintFg": "#e8e8ea",
     "bg": "#000000",
     "bgSide": "#0a0a0b",
     "bgBar": "#111113",

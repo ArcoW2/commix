@@ -5,6 +5,8 @@
   "description": "red tint",
   "base": "dark",
   "colors": {
+    "hintBg": "#433738",
+    "hintFg": "#eedadb",
     "bg": "#241618",
     "bgSide": "#2c1b1e",
     "bgBar": "#332024",
