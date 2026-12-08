@@ -5,6 +5,7 @@ Status: partly executed; see Status.
 - 2026-12-07: draft.
 - 2026-12-07: partly executed: repository, contracts, providers, steering, tests, docs.
 - 2026-12-07: partly executed: host, themes and settings, About, projects.
+- 2026-12-08: partly executed: panes but Pull request, actions, dialogs but the pull request ones, diff, syntax colours.
 
 Lives in the new project, Commix (`D:\prive\SynologyDrive\Projects\commix`); GitM8 is at `D:\Projects\GitM8`.
 
@@ -52,16 +53,17 @@ as LexPen has them. Nothing in GitM8 is changed; Commix only copies from it.
 | Themes and settings | Foldex's themes and settings window; GitM8's settings mapped | 3.6; 6.5 |
 | About | as LexPen's, with the credit to Reinier | 3.7; 6.5 |
 | Projects | window layouts, each with its repository | 3.8; 6.3 |
+| Panes | History, Commit, Commit files, Changes, Stashes, Branches, Diff, Merge, Log | 3.4; 6.6 |
+| Ribbon, actions, keys | GitM8's menus and buttons as actions; `ribbon.json`, `keys.json`, F1 | 3.5; 6.5; 6.6 |
+| Diff | the Diff pane, selected lines by text | 3.11; 6.6 |
+| Syntax colours | CodeMirror 5 modes, extension map, LexPen's code colours | 3.11; 6.5; 6.6 |
 
 ### Not yet built
 
 | Part | What | Waits for | Reference |
 |---|---|---|---|
-| Panes | every GitM8 view as a pane: History, Commit, Commit files, Changes, Stashes, Branches, Merge, Pull request (placeholders now; the Log is built) | -- | 3.4 |
-| Ribbon, actions, keys | built for the window (6.5); the actions a pane carries out wait for its page | Panes | 3.5 |
-| Dialogs | GitM8's dialogs as modal floating panes | Host | 3.7 |
-| Diff | the Diff pane, selected lines by text (the differ and CodeMirror are in `web`) | -- | 3.11 |
-| Syntax colours | colouring in the Diff and Merge panes (modes, map and colours are in) | Diff | 3.11 |
+| Pull request | the Pull request pane: list, details with threads and reviewers, create, check out; the work item picker | -- | 3.4; 3.7 |
+| Dialogs | create pull request, work item picker (the others are built: 6.6) | Pull request | 3.7 |
 
 ## 3. Details
 
@@ -374,3 +376,27 @@ None.
   state, following, ribbon / keys / F1, hidden actions, the Log filling, floating and docking back, the layout after
   a restart, reset layout, About, the start view. A window restored at start now counts as its repository's window
   before its page opened it (a launch with that folder made a second window).
+
+### 6.6 Panes, dialogs, diff
+
+- Built by three agents in parallel, each on its own pages, the shared files kept by one hand; each tried its panes
+  in the app over CDP against scratch repositories and checked every command's result with git. Then all panes ran
+  together with no console errors, and History -> Commit / Commit files -> Diff followed.
+- Following: Commit and Commit files follow History or Stashes (a stash is a commit); History follows Branches (the
+  branch shown: GitM8 showed the history of the branch picked in its tree; the repository row means what is checked
+  out); Diff follows Commit files or Changes; Merge follows Changes, and a conflicted file focused in Changes opens it.
+- History: GitM8's columns, graph and sections; rows in view only. Its label and first-parent toggles live in the
+  pane, not in settings, and the ribbon does not light them (no hook yet for a pane to report its state); column
+  widths are fixed.
+- Changes, Stashes, Branches: GitM8's commands and menus; the stash actions of the ribbon go to Stashes, which has its
+  own message field. List / tree view is kept in the page's local storage, not with the layout. GitM8's Ignore this
+  file, Open file and Show in Explorer for a file are not there yet (no command for them). Rows are not virtualised.
+- Dialogs (new branch, rename branch, new tag, remote, set upstream, work item ids) are modal windows of their own;
+  History's New branch / New tag here use a dialog page of their own.
+- Diff: side by side or inline (`sideBySideDiff`), ignore whitespace / case per pane (not kept). Selected lines and
+  hunks: the page builds the new index or working text from the differ's hunks and sends it with the text it was
+  built from; checked with CRLF (autocrlf on and off), a byte order mark and an untracked file. A change in the final
+  line end alone cannot be staged by lines (the bar says so).
+- Merge: incoming left, current right as GitM8; the result editable; save marks the file resolved unless markers are
+  left. The conflict came back from steering with its encoding in it, which failed to serialize: `ConflictText.Format`
+  is not sent to the pages (steering reads it again when saving).
