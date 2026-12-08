@@ -1,5 +1,5 @@
 'use strict';
-// The Branches pane (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's branch tree, MainWindow.Branches.cs):
+// The Branches pane (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's branch tree, MainWindow.Branches.cs):
 // the repository with its local branches (the one checked out marked, ahead / behind its upstream, an upstream gone or
 // of another name), remotes/<remote> with its remote branches, the tags, folders by "/" in their names; then the
 // remotes with their URLs. A filter keeps the names that have its text. The focused branch or tag goes to the panes

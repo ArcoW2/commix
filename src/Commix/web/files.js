@@ -1,5 +1,5 @@
 'use strict';
-// The Commit files pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's commit details, its
+// The Commit files pane's page (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's commit details, its
 // changes): the files the commit the pane follows changed against its first parent ({ commit: id, ... }: History's
 // focused commit, or a stash, which is a commit too). A row per file: the kind of change in the theme's colour for it,
 // the name, the folder, the path before a rename. The focused file goes to the Diff pane as { source: DiffSource }:

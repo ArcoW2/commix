@@ -37,7 +37,7 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
   </ItemGroup>
 
-  <!-- The three layers (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3): the host references the providers only to
+  <!-- The three layers (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3): the host references the providers only to
        choose and make them when a repository opens (AppHost). -->
   <ItemGroup>
     <ProjectReference Include="..\Commix.Contracts\Commix.Contracts.csproj" />

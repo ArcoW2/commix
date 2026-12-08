@@ -1,5 +1,5 @@
 'use strict';
-// The Pull request pane (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's PullRequestWindow and the pull
+// The Pull request pane (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's PullRequestWindow and the pull
 // requests in its tree, MainWindow.AzureDevOps.cs): the repository's active pull requests (id, title, author, source
 // into target, draft); the focused one's details under them: its status, when it was created, its description as
 // plain text, the reviewers with their votes, the comment threads (a file's path, each comment's author and date).

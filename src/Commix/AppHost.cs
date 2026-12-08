@@ -13,7 +13,7 @@ namespace Commix;
 /// The one Commix process (as Foldex's AppHost): its windows, the pipe later launches hand their repositories over, the
 /// browser environment all windows share, the projects with every window's session and repository
 /// (State\projects.json) and what Commix remembers by itself besides (State\state.json). One repository per window
-/// (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4).
+/// (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4).
 /// </summary>
 sealed class AppHost : ApplicationContext
 {
@@ -54,7 +54,7 @@ sealed class AppHost : ApplicationContext
         return (version, commit);
     }
 
-    // ---------- The providers (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3) ----------
+    // ---------- The providers (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3) ----------
 
     // The one place above the contract that names a provider: which one a folder gets, when a repository opens.
     static readonly IVcsProvider Git = new GitProvider();
@@ -311,7 +311,7 @@ sealed class AppHost : ApplicationContext
         if (windows.Count == 0) ExitThread();
     }
 
-    // ---------- Projects (ProjectStore; docs/plans/PLAN-rebuild-foldex-architecture.md 3.8) ----------
+    // ---------- Projects (ProjectStore; docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.8) ----------
 
     static string ProjectsPath => DataFolder.StatePath(DataDir, ProjectStore.FileName);
     readonly ProjectStore projects = ProjectStore.Load(ProjectsPath);

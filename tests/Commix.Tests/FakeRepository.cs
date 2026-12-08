@@ -2,7 +2,7 @@ using Commix.Contracts;
 
 namespace Commix.Tests;
 
-/// <summary>A repository in memory, for the steering layer's tests without git (docs/plans/PLAN-rebuild-foldex-architecture.md
+/// <summary>A repository in memory, for the steering layer's tests without git (docs/plans/executed/PLAN-rebuild-foldex-architecture.md
 /// 3.9). Every command is recorded in <see cref="Calls"/>; what the reads return is set by the test.</summary>
 sealed class FakeRepository : IRepository
 {

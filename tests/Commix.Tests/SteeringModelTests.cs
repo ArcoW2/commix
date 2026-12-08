@@ -3,7 +3,7 @@ using Commix.Steering;
 
 namespace Commix.Tests;
 
-// The steering layer's models, without git (docs/plans/PLAN-rebuild-foldex-architecture.md 3.9).
+// The steering layer's models, without git (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.9).
 public class SteeringModelTests
 {
     static Commit C(string id, params string[] parents) => new(id, id, parents, "a", DateTime.Now, id);

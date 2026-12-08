@@ -1,5 +1,5 @@
 'use strict';
-// The input dialogs of the Branches, Changes and Stashes panes (docs/plans/PLAN-rebuild-foldex-architecture.md 3.7;
+// The input dialogs of the Branches, Changes and Stashes panes (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.7;
 // GitM8's FormDialog): a form described by the pane's page (changeskit.js openForm), shown in this modal floating
 // window. OK (or Enter in a text box) answers with the values by id; Cancel or Esc with null. Loaded after
 // dialogpage.js, whose `args` handler this one takes over for a form (the others stay its own).

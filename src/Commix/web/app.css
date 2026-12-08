@@ -22,7 +22,7 @@
   --branch-3: #bc4c00;
   --branch-4: #8250df;
   --branch-5: #0f7b7b;
-  /* Git's colours (docs/plans/PLAN-rebuild-foldex-architecture.md 3.6): a change by its kind, the label pills (branch,
+  /* Git's colours (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.6): a change by its kind, the label pills (branch,
      remote branch, tag, the branch checked out), the banner (an operation in progress), the graph's lanes. */
   --added: #1a7f37;
   --deleted: #cf222e;

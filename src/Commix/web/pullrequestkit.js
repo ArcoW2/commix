@@ -1,5 +1,5 @@
 'use strict';
-// What the Pull request pane and its dialogs share (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4, 3.7): a dialog
+// What the Pull request pane and its dialogs share (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4, 3.7): a dialog
 // page in a modal window of its own (MainForm dialogOpen, as changeskit.js openForm), and the work items as chips.
 // Loaded after repo.js and changeskit.js, before the page's own script.
 //

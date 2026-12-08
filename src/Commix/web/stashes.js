@@ -1,5 +1,5 @@
 'use strict';
-// The Stashes pane (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's Stashes in Git Changes,
+// The Stashes pane (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's Stashes in Git Changes,
 // MainWindow.Changes.cs): Stash all, keeping what is staged, or including untracked files, with the message in this
 // pane's own field (GitM8 took the commit message box's text); the stashes, newest first, each its name and message.
 // The focused stash goes to the panes that follow ({ commit: its commit id }: a Commit files pane shows its files);

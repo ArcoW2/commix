@@ -12,7 +12,7 @@ internal sealed record GitResult(int ExitCode, string Output, string Error)
     public string Message => string.IsNullOrWhiteSpace(Error) ? Output.Trim() : Error.Trim();
 }
 
-/// <summary>Runs git.exe. The only place in Commix that starts it (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3).</summary>
+/// <summary>Runs git.exe. The only place in Commix that starts it (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3).</summary>
 internal static class Git
 {
     private static readonly string[] _fixedArguments = ["-c", "core.quotepath=false", "-c", "color.ui=false"];

@@ -8,7 +8,7 @@ namespace Commix;
 
 /// <summary>
 /// A Commix window (as Foldex's MainForm): one WebView2 showing the page (web\index.html), and one repository
-/// (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4) with its steering session. The page and the host talk through
+/// (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4) with its steering session. The page and the host talk through
 /// JSON messages: the page asks ({ op, ... }), the host tells ({ event, ... }); a pane's page in a frame or a window of
 /// its own asks the same way and is answered there. What concerns the repository ({ op: "repo", cmd, ... }) goes to the
 /// session unread (SessionMessages). When the page's process fails, the window makes a new page and nothing else stops.

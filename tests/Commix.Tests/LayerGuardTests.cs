@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Commix.Tests;
 
-// The guard of docs/plans/PLAN-rebuild-foldex-architecture.md 3.9: git runs in the provider only. Git's words are fine
+// The guard of docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.9: git runs in the provider only. Git's words are fine
 // everywhere; starting git, or naming a provider type, outside Commix.Vcs.Git is not (AppHost chooses and makes the
 // providers when a repository opens, and is the one exception for naming them).
 public class LayerGuardTests

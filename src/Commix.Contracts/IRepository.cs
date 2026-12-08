@@ -1,6 +1,6 @@
 namespace Commix.Contracts;
 
-/// <summary>A version control product: Git is the one built (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3).</summary>
+/// <summary>A version control product: Git is the one built (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3).</summary>
 public interface IVcsProvider
 {
     string Name { get; }

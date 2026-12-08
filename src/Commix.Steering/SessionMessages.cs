@@ -6,7 +6,7 @@ using Commix.Contracts;
 namespace Commix.Steering;
 
 /// <summary>
-/// The pages' messages to a session (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3, Frontend): { cmd, ... } in,
+/// The pages' messages to a session (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3, Frontend): { cmd, ... } in,
 /// an answer out. The words are Git's; nothing here knows how Git does it. The host passes them on unread.
 /// </summary>
 public static class SessionMessages

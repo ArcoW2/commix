@@ -1,5 +1,5 @@
 'use strict';
-// The Diff pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4, 3.11): the two texts of a file the pane it
+// The Diff pane's page (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4, 3.11): the two texts of a file the pane it
 // follows focused (Commit files or Changes: { source: DiffSource }), compared by LexPen's differ in a worker (diff.js,
 // diff.worker.js). Side by side, filler lines keeping both sides level, or inline (one column, removed then added): the
 // setting sideBySideDiff. The changed characters marked, line numbers, syntax colours by the file's extension, F7 /
@@ -514,7 +514,7 @@ async function applyLines(act, lines) {
   if (source === dp.source) dpLoad(false);
 }
 
-// For the tests over CDP (docs/plans/PLAN-rebuild-foldex-architecture.md 3.9): what is shown, in short.
+// For the tests over CDP (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.9): what is shown, in short.
 globalThis.diffPaneState = () => ({
   source: dp.source, rows: dp.rows.length, blocks: dp.blocks.length, hunks: dp.hunks.length, sel: [...dp.sel],
   cur: dp.cur, actions: lineActions(), sideBySide: sideBySide(), message: dpMsg.hidden ? null : dpMsg.textContent,

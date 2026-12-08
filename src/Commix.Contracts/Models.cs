@@ -1,6 +1,6 @@
 namespace Commix.Contracts;
 
-// The models the provider hands to the steering layer (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3). Git's
+// The models the provider hands to the steering layer (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3). Git's
 // words, none of Git's mechanics: no command lines, output formats, refs/heads/ paths or .git contents.
 
 /// <summary>The outcome of a command: what to tell the user when it failed, and why when the steering layer needs to

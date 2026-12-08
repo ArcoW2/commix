@@ -1,4 +1,4 @@
-/* The Diff and Merge panes (docs/plans/PLAN-rebuild-foldex-architecture.md 3.11), after app.css and pane.css: a bar,
+/* The Diff and Merge panes (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.11), after app.css and pane.css: a bar,
    the labels, the rows in the code font (diffcode.js RowView: absolutely placed, only those in view), the diff tints
    and changed-character marks over the syntax colours, which are the theme's code colours. */
 

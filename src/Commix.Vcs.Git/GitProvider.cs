@@ -2,7 +2,7 @@ using Commix.Contracts;
 
 namespace Commix.Vcs.Git;
 
-/// <summary>Git behind the contract (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3): the only provider built.</summary>
+/// <summary>Git behind the contract (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3): the only provider built.</summary>
 public sealed class GitProvider : IVcsProvider
 {
     internal static readonly Capabilities GitCapabilities = new(

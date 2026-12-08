@@ -2,7 +2,7 @@ using Commix.Contracts;
 
 namespace Commix.Tests;
 
-// The Git provider against a scratch repository (docs/plans/PLAN-rebuild-foldex-architecture.md 3.9).
+// The Git provider against a scratch repository (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.9).
 public class GitProviderTests
 {
     [Fact]

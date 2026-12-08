@@ -48,7 +48,7 @@ to the front.
 
 The version is `1.0.<commits>` (`git rev-list --count HEAD`, the `GitVersion` target in `Commix.csproj`).
 
-The code is in three layers (`docs/plans/PLAN-rebuild-foldex-architecture.md` 3.3): `src\Commix.Vcs.Git` and
+The code is in three layers (`docs/plans/executed/PLAN-rebuild-foldex-architecture.md` 3.3): `src\Commix.Vcs.Git` and
 `src\Commix.Hosting.AzureDevOps` run git and call Azure DevOps; `src\Commix.Steering` holds the sequences of work and
 what the panes show; `src\Commix` is the host and its pages. `src\Commix.Contracts` is what the layers agree on.
 

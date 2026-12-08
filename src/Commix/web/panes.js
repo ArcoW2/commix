@@ -1,5 +1,5 @@
 // The panes of a window and how they are connected (Foldex's plan 03 3.1, as Foldex's panes.js; Commix's panes
-// docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): no DOM, so the tests can run it. app.js draws what this decides.
+// docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4): no DOM, so the tests can run it. app.js draws what this decides.
 //
 // A pane (a child) follows at most one other (its parent; `source` here); a pane without one is a root. Any pane can
 // be closed. Each connection has a branch colour: a number, the place in the theme's list of branch colours (Foldex's
@@ -11,7 +11,7 @@
 
 const Branches = [0, 1, 2, 3, 4, 5];   // as many as a theme's list (ThemeFile.BranchCount)
 
-// Commix's kinds of pane (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4), each a page of its own: its page, its
+// Commix's kinds of pane (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4), each a page of its own: its page, its
 // title, the kinds it follows (the first one there is when it is made; none: a root), and whether it opens floating.
 // The window's own panes (Log, F1, Settings, Manage projects) are kinds too, opened by their actions.
 const PaneKinds = {

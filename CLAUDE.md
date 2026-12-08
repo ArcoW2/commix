@@ -4,7 +4,7 @@
   ribbon, keys, settings, themes, projects), Commix does it as Foldex does, unless the user said otherwise. Look at
   Foldex before building such a part, and say where Commix differs and why. The two share no code: what Commix needs
   of Foldex is copied and trimmed.
-- **Git runs in the provider only.** Three layers (`docs/plans/PLAN-rebuild-foldex-architecture.md` 3.3): execution
+- **Git runs in the provider only.** Three layers (`docs/plans/executed/PLAN-rebuild-foldex-architecture.md` 3.3): execution
   (`src/Commix.Vcs.Git`, `src/Commix.Hosting.AzureDevOps`), steering (`src/Commix.Steering`), frontend (`src/Commix`:
   the host and its `web` pages). Git's words are fine everywhere (commit, branch, merge, stash, push); running git,
   reading its output, `refs/heads/` paths, the index file or `.git` contents are not, above the contract

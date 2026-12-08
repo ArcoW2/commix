@@ -1,5 +1,5 @@
 'use strict';
-// What a pane's page knows of the repository and how it asks the host (docs/plans/PLAN-rebuild-foldex-architecture.md
+// What a pane's page knows of the repository and how it asks the host (docs/plans/executed/PLAN-rebuild-foldex-architecture.md
 // 3.3, Frontend). Loaded by every pane page after pane.js, before the page's own script.
 //
 // Asking: straight to the host with chrome.webview.postMessage, not through the window's page. The host answers a

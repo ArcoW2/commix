@@ -1,5 +1,5 @@
 'use strict';
-// The Commit pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's commit details): the commit the
+// The Commit pane's page (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's commit details): the commit the
 // pane it follows focused ({ commit: id, ... }: History, or a stash, which is a commit too), asked of the steering
 // layer (repo('commit')): its subject, ID (Copy), author with e-mail, date, parents, and the rest of its message. Its
 // text can be selected and copied (Ctrl+C, the right-click menu).

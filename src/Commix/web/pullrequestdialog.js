@@ -1,5 +1,5 @@
 'use strict';
-// New pull request (docs/plans/PLAN-rebuild-foldex-architecture.md 3.7; GitM8's CreatePullRequestDialog) in a modal
+// New pull request (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.7; GitM8's CreatePullRequestDialog) in a modal
 // window of its own, opened by the Pull request pane (pullrequestkit.js prOpenDialog), which gives it the repository's
 // state and its hosting service ({ state, hosting }). The source branch (the one checked out first), the target (the
 // branches the hosting remote has; the first of the preferred ones there, as steering's Session.PreferredTargets),

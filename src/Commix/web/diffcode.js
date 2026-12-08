@@ -1,5 +1,5 @@
 'use strict';
-// What the Diff and Merge panes share (docs/plans/PLAN-rebuild-foldex-architecture.md 3.11): a text as lines, the syntax
+// What the Diff and Merge panes share (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.11): a text as lines, the syntax
 // colours of a file's lines (CodeMirror's run mode, no editor; the token classes drawn in the theme's code colours,
 // diff.css), a line as HTML with its colours and marks, and a list of rows that draws only the rows in view, so a
 // file of thousands of lines stays quick. No repository or pane knowledge: diffpane.js and merge.js use it.

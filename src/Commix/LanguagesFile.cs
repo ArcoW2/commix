@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace Commix;
 
 /// <summary>
-/// defaults\languages.json (docs/plans/PLAN-rebuild-foldex-architecture.md 3.11): which CodeMirror mode colours a file,
+/// defaults\languages.json (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.11): which CodeMirror mode colours a file,
 /// by its extension (".cs": "text/x-csharp"), taken once from the extensions and modes of LexPen's language packs.
 /// Nothing else of the packs. A file whose extension is not in it is plain text.
 /// </summary>

@@ -24,7 +24,7 @@ public sealed record History(string Title, string? Branch, bool HasUpstream, IRe
 /// filter on subject, author and id (the graph is left out while filtering).</summary>
 public sealed record HistoryQuery(RefKind? Kind = null, string? Name = null, int Limit = 3000, bool FirstParent = false, string Filter = "");
 
-/// <summary>Where the Diff pane's two texts come from (docs/plans/PLAN-rebuild-foldex-architecture.md 3.11): a file of
+/// <summary>Where the Diff pane's two texts come from (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.11): a file of
 /// a commit (or stash) against its first parent; or a change in the working folder, staged or not.</summary>
 public sealed record DiffSource(string Path, string? OldPath, string? CommitId = null, string? ParentId = null, bool Staged = false, bool Untracked = false);
 
@@ -33,7 +33,7 @@ public sealed record DiffSource(string Path, string? OldPath, string? CommitId =
 public sealed record DiffTexts(string LeftLabel, string? Left, string RightLabel, string? Right, bool Binary, bool Editable);
 
 /// <summary>
-/// A repository session, one per window (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3, Steering): the sequences of
+/// A repository session, one per window (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3, Steering): the sequences of
 /// work GitM8's MainWindow ran (sync, commit, continue / abort, selected lines, ...), the history with its graph, and the
 /// state the panes show. It works only through the contract; it never runs git and never shows anything: what the user
 /// must answer comes back as a <see cref="Notice"/> with a <see cref="Failure"/>, and the page asks.

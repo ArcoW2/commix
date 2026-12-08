@@ -1,5 +1,5 @@
 'use strict';
-// The History pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's history list,
+// The History pane's page (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's history list,
 // MainWindow.History.cs): the commits of a branch, newest first, with the graph of their lanes (GitM8's GraphCell), the
 // short ID, the subject with the label pills, the author and the date. A branch with an upstream shows two sections:
 // Incoming (collapsed at first) with Fetch and Pull, and Local History with Push and Sync. Its bar: which branch is

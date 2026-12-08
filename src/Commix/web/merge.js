@@ -1,5 +1,5 @@
 'use strict';
-// The Merge pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's MergeEditorWindow and MergeRow):
+// The Merge pane's page (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's MergeEditorWindow and MergeRow):
 // one conflicted file, the one Changes focused (a follow value whose source has conflict, or whose path is among the
 // repository's conflicts). Its conflict as the steering layer gives it (repo 'conflict': segments of lines both sides
 // agree on, and conflicts with ours and theirs) shown as GitM8 shows it: Incoming (theirs) and Current (ours) side by side,

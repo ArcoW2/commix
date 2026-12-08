@@ -1,5 +1,5 @@
 'use strict';
-// What the Changes, Stashes and Branches panes share (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4, 3.7): a
+// What the Changes, Stashes and Branches panes share (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4, 3.7): a
 // list of rows with a focused row and selected rows (CLAUDE.md, Words), commands with their notice, questions, and the
 // input dialogs in a modal floating window of their own (branchesdialog.html). Loaded after repo.js, before the pane's
 // own script.

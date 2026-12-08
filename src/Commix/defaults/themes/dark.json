@@ -17,7 +17,7 @@
     "select": "#264f78",
     "warning": "#d29922",
 
-    // Git (docs/plans/PLAN-rebuild-foldex-architecture.md 3.6): a change by its kind, the label pills, the banner of an
+    // Git (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.6): a change by its kind, the label pills, the banner of an
     // operation in progress, the graph's lanes.
     "added": "#3fb950",
     "deleted": "#f85149",

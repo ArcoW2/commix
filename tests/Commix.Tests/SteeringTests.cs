@@ -3,7 +3,7 @@ using Commix.Steering;
 
 namespace Commix.Tests;
 
-// The steering layer against a fake provider, no git (docs/plans/PLAN-rebuild-foldex-architecture.md 3.9). This is the
+// The steering layer against a fake provider, no git (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.9). This is the
 // split's own test: if steering needed Git to pass, the line would be in the wrong place.
 public class SteeringTests
 {

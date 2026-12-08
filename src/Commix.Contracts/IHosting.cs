@@ -1,6 +1,6 @@
 namespace Commix.Contracts;
 
-// The hosting contract (docs/plans/PLAN-rebuild-foldex-architecture.md 3.3, Execution): pull requests and work items.
+// The hosting contract (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.3, Execution): pull requests and work items.
 // Azure DevOps is the one built; GitHub would need a new provider only.
 
 /// <summary>A pull request as shown in a list.</summary>

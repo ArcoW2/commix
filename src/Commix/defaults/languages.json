@@ -1,4 +1,4 @@
-// Extension -> CodeMirror mode (docs/plans/PLAN-rebuild-foldex-architecture.md 3.11): from the extensions and modes of
+// Extension -> CodeMirror mode (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.11): from the extensions and modes of
 // LexPen's language packs; a pack without a mode of its own gets CodeMirror's mode for its language. Not listed:
 // plain text. web\vendor\codemirror.js holds these modes.
 {

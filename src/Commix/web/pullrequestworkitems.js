@@ -1,5 +1,5 @@
 'use strict';
-// Link work items (docs/plans/PLAN-rebuild-foldex-architecture.md 3.7; GitM8's WorkItemPickerDialog) in a modal
+// Link work items (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.7; GitM8's WorkItemPickerDialog) in a modal
 // window of its own, opened by New pull request (pullrequestdialog.js) or the Changes pane (Link work items). The work
 // items assigned to you (myWorkItems), or a search (searchWorkItems: a title's text, or a number or #id for that one);
 // a newer search wins. Pick one or more (Ctrl or Shift for more); OK, Enter or a double click answers with them,

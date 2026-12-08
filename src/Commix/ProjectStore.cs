@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace Commix;
 
 /// <summary>
-/// Projects (docs/plans/PLAN-rebuild-foldex-architecture.md 3.8; as Foldex's ProjectStore): a project has a number, a
+/// Projects (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.8; as Foldex's ProjectStore): a project has a number, a
 /// name you can give it and one window (kept as a list of windows, as Foldex's file has it); the window keeps its
 /// session (the page's layout: panes, docks, the active pane), its place and its repository. One repository per
 /// window, so one per project. Kept in State\projects.json, written whole and atomically (a crash never leaves a broken

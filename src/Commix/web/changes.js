@@ -1,5 +1,5 @@
 'use strict';
-// The Changes pane (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's Git Changes, MainWindow.Changes.cs and
+// The Changes pane (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's Git Changes, MainWindow.Changes.cs and
 // MainWindow.ChangeTree.cs): the branch, an operation in progress (Continue, Skip, Abort), the commit message with
 // Commit (and push, and sync), Amend and the work items linked to the commit; then the sections Unmerged, Staged and
 // Changes, files as a list or a tree by folder. The focused file goes to the panes that follow (the Diff: its

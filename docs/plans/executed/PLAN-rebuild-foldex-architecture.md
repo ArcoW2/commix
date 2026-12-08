@@ -1,11 +1,12 @@
 # Plan 01: GitM8 rebuilt the Foldex way
 
-Status: partly executed; see Status.
+Status: executed; see Status.
 
 - 2026-12-07: draft.
 - 2026-12-07: partly executed: repository, contracts, providers, steering, tests, docs.
 - 2026-12-07: partly executed: host, themes and settings, About, projects.
 - 2026-12-08: partly executed: panes but Pull request, actions, dialogs but the pull request ones, diff, syntax colours.
+- 2026-12-08: executed.
 
 Lives in the new project, Commix (`D:\prive\SynologyDrive\Projects\commix`); GitM8 is at `D:\Projects\GitM8`.
 
@@ -57,13 +58,10 @@ as LexPen has them. Nothing in GitM8 is changed; Commix only copies from it.
 | Ribbon, actions, keys | GitM8's menus and buttons as actions; `ribbon.json`, `keys.json`, F1 | 3.5; 6.5; 6.6 |
 | Diff | the Diff pane, selected lines by text | 3.11; 6.6 |
 | Syntax colours | CodeMirror 5 modes, extension map, LexPen's code colours | 3.11; 6.5; 6.6 |
+| Pull request | the Pull request pane: list, details with threads and reviewers, create, check out; the work item picker | 3.4; 6.7 |
+| Dialogs | GitM8's dialogs as modal floating panes | 3.7; 6.6; 6.7 |
 
 ### Not yet built
-
-| Part | What | Waits for | Reference |
-|---|---|---|---|
-| Pull request | the Pull request pane: list, details with threads and reviewers, create, check out; the work item picker | -- | 3.4; 3.7 |
-| Dialogs | create pull request, work item picker (the others are built: 6.6) | Pull request | 3.7 |
 
 ## 3. Details
 
@@ -400,3 +398,16 @@ None.
 - Merge: incoming left, current right as GitM8; the result editable; save marks the file resolved unless markers are
   left. The conflict came back from steering with its encoding in it, which failed to serialize: `ConflictText.Format`
   is not sent to the pages (steering reads it again when saving).
+
+### 6.7 Pull request
+
+- The pane asks the hosting service only once it is shown (and on Refresh, View pull requests, a change of the
+  repository), so a sign-in never comes before a hosting feature is used, as in GitM8. A failure of the service shows
+  in the pane. List and details split 40 / 60, no splitter.
+- New pull request and the work item picker are modal windows; the picker also serves Changes' Link work items, and
+  offers typed ids as they are when the service cannot be asked (a repository that is not hosted kept its id entry).
+  Steering sends its preferred targets with the repository state.
+- Tried with a repository without a remote and one with a remote that is not Azure DevOps (the pane says it is not
+  hosted); the pages with the service's answers stubbed in the page: list, details, threads, errors, the create
+  dialog's defaults and what it sends, the picker from the dialog and from Changes. Nothing was tried against a real
+  Azure DevOps server.

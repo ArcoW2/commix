@@ -2,7 +2,7 @@
 // Actions (as Foldex's and LexPen's actions.js): what a key (keys.json), a ribbon button or F1 runs. Each has a name
 // ("remote.fetch": what it acts on, a dot, what it does), a title, a group for F1, run(params, ctx), and may have
 // enabled(params) (greyed out when false), checked(params) (lit on the ribbon), variants (the parameter lists F1 offers)
-// with variantTitles. Commix's own (docs/plans/PLAN-rebuild-foldex-architecture.md 3.5): every menu item and button of
+// with variantTitles. Commix's own (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.5): every menu item and button of
 // GitM8 is one, and each is one of three kinds:
 // - `repo`: one command of the repository without input (fetch, pull, ...), sent by this page (app.js runRepo); its
 //   notice in the status line;

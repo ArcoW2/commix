@@ -1,4 +1,4 @@
-// The page of a Commix window (docs/plans/PLAN-rebuild-foldex-architecture.md 3.2, 3.4; Foldex's app.js, its window
+// The page of a Commix window (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.2, 3.4; Foldex's app.js, its window
 // framework only). It asks the host ({ op, ... }) and is told ({ event, ... }); see MainForm.cs. Every pane is a page of
 // its own (a frame here, or a window of its own floating; panechannel.js): this page keeps the layout (panes.js: which
 // pane follows which, the branch colours; docks.js: where each is), draws the heads, tabs and splitters, passes what a
@@ -423,7 +423,7 @@ const settingsForPanes = () => ({ kind: 'settings', settings, languages });
 const paneOfKind = kind => [...views.values()].find(v => v.kind === kind) ?? null;
 const activeView = () => views.get(activePane) ?? null;
 
-// ---------- Following (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4) ----------
+// ---------- Following (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4) ----------
 
 // A pane's page focused something (its value is the page's own: a commit, a file): the panes following it in its
 // active branch get it. A follower in a tab behind another comes forward when the pane is the active one (a file
@@ -1041,7 +1041,7 @@ function start(saved) {
   shippedLayout();
 }
 
-// The layout Commix ships (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4, GitM8's window): History in the center,
+// The layout Commix ships (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.4, GitM8's window): History in the center,
 // under it Commit, Commit files and Diff side by side, Commit and Commit files following History in one branch and
 // Diff following Commit files; at the left Changes, with Branches and Stashes as tabs under it; a second Diff following
 // Changes as a tab behind the first, which comes forward when a file is chosen in Changes. The Log is hidden (its

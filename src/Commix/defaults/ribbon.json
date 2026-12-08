@@ -1,4 +1,4 @@
-// The ribbon Commix ships (docs/plans/PLAN-rebuild-foldex-architecture.md 3.5; as Foldex's and LexPen's). Change it
+// The ribbon Commix ships (docs/plans/executed/PLAN-rebuild-foldex-architecture.md 3.5; as Foldex's and LexPen's). Change it
 // in the window: right-click the ribbon > Change the ribbon (drag actions from F1 onto it, buttons, groups and tabs
 // around and off it) or Customize...; Commix then writes your own ribbon.json in %LOCALAPPDATA%\Commix, which replaces
 // this one whole. Reset to the shipped ribbon removes yours. A button whose action the repository cannot do (no
