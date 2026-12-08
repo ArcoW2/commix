@@ -60,4 +60,4 @@ None.
   history well but did not say "Commix".
 - Unlike Foldex's `fit-sizes.py`, Commix's does not put every edge on whole pixels per size: the Mix is curves, so
   only 16 px gets its own (heavier) drawing; the other sizes are rendered from `commix.svg`.
-- Not yet looked at by hand: the taskbar and title bar at 100% and 150% scaling, and a floating pane's window.
+- Looked at by hand in the running app and approved.
