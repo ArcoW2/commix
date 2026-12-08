@@ -63,7 +63,9 @@
       { "name": "Commit", "items": [
         { "action": "history.cherryPick", "size": "large", "label": "Cherry-pick" },
         { "action": "history.revert", "label": "Revert" },
-        { "action": "history.reset", "label": "Reset to commit", "stack": true } ] },
+        { "action": "history.reset", "label": "Reset to commit", "stack": true },
+        { "action": "history.newBranch", "label": "New branch here", "stack": true },
+        { "action": "history.newTag", "label": "New tag here", "stack": true } ] },
       { "name": "Show", "items": [
         { "action": "history.firstParent", "size": "large", "label": "First\nparent" },
         { "action": "history.labels", "params": ["branch"], "label": "Branches" },

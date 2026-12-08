@@ -4,19 +4,41 @@
   <meta charset="utf-8">
   <title>Merge</title>
   <link rel="icon" href="data:,">
-  <!-- The Merge pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Merge pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): GitM8's merge editor; floating by
+       default, or docked. -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="diff.css">
+  <link rel="stylesheet" href="merge.css">
+  <script src="vendor/codemirror.js" defer></script>
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="diffcode.js" defer></script>
+  <script src="merge.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Merge</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div id="mr" class="pane-page-body dp mr" tabindex="0">
+    <div class="dp-bar" hidden>
+      <button data-do="allOurs" title="Every conflict: the current side's lines">Take all Current</button>
+      <button data-do="allTheirs" title="Every conflict: the incoming side's lines">Take all Incoming</button>
+      <button class="dp-go" data-do="prev" title="Previous conflict (Shift+F7)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
+      <button class="dp-go" data-do="next" title="Next conflict (F7)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button>
+      <span class="dp-count"></span>
+      <span class="dp-gap"></span>
+      <span class="mr-file"></span>
+      <button data-do="save" title="The result written to the file; marked resolved when no conflict markers are left (Ctrl+S)">Save</button>
+    </div>
+    <div class="mr-top">
+      <div class="mr-side"><div class="dp-head">Incoming</div><div class="dp-col"></div></div>
+      <div class="mr-side"><div class="dp-head">Current</div><div class="dp-col"></div></div>
+    </div>
+    <div class="mr-split" title="Drag: the sides and the result"></div>
+    <div class="mr-bottom">
+      <div class="dp-head">Result</div>
+      <div class="mr-edit"><pre class="mr-hl"></pre><textarea spellcheck="false" wrap="off" autocomplete="off"></textarea></div>
+    </div>
+    <div class="dp-msg"><p>Choose a conflicted file in Changes.</p></div>
   </div>
 </body>
 </html>

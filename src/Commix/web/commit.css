@@ -1,0 +1,36 @@
+/* The Commit pane's page (commit.js): the subject, a table of the commit's facts, the message. */
+.commit-page {
+  padding: 8px 10px;
+  box-sizing: border-box;
+  font-family: var(--pane-font, inherit);
+  font-size: var(--pane-size, inherit);
+}
+
+.commit-page > .message { padding: 4px 0; color: var(--fg-dim); }
+.commit-subject { margin: 0 0 6px; font-weight: 600; font-size: 1.08em; user-select: text; overflow-wrap: anywhere; }
+.commit-facts { border-collapse: collapse; margin-bottom: 8px; }
+.commit-facts td { padding: 1px 0; vertical-align: top; }
+.commit-facts td:first-child { color: var(--fg-dim); padding-right: 12px; white-space: nowrap; }
+.commit-facts td:last-child { user-select: text; overflow-wrap: anywhere; }
+.commit-page .mono { font-family: Consolas, "Cascadia Mono", monospace; }
+.commit-page .link {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.commit-page .link:hover { text-decoration: underline; }
+.commit-page .parent + .parent { margin-left: 8px; }
+.commit-body {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  user-select: text;
+}
+.commit-page .dim { color: var(--fg-dim); }

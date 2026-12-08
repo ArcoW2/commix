@@ -1,0 +1,26 @@
+/* The Commit files pane's page (files.js): a line saying whose files, then a row per file: its change kind as a
+   letter in the theme's colour for it, its name, its folder dimmed, the path it had before a rename. */
+.files-head {
+  flex: none;
+  padding: 3px 8px;
+  color: var(--fg-dim);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.files-head:empty { display: none; }
+
+.row .kind {
+  flex: none;
+  width: 1.4em;
+  font-weight: 700;
+  font-family: Consolas, "Cascadia Mono", monospace;
+}
+.kind.added, .kind.untracked { color: var(--added); }
+.kind.deleted { color: var(--deleted); }
+.kind.modified, .kind.renamed, .kind.copied, .kind.typeChanged { color: var(--modified); }
+.kind.conflicted { color: var(--conflict); }
+.row .name { flex: none; }
+.row .folder, .row .from { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.row.selected .folder, .row.selected .from { color: inherit; opacity: .8; }

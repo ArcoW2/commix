@@ -4,19 +4,34 @@
   <meta charset="utf-8">
   <title>Stashes</title>
   <link rel="icon" href="data:,">
-  <!-- The Stashes pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Stashes pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's Stashes in Git Changes): a
+       message, Stash (all, keeping staged, including untracked), the stashes with Apply, Pop and Drop. -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="changes.css">
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="changeskit.js" defer></script>
+  <script src="stashes.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Stashes</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div class="ck-page">
+    <div class="ck-message ck-hidden" id="none">No repository.</div>
+    <div class="ck-top" id="top">
+      <input id="message" type="text" spellcheck="true" placeholder="Stash message (optional)">
+      <div class="ck-line">
+        <span class="ck-split">
+          <button type="button" class="ck-push ck-main" id="stash">Stash all</button>
+          <button type="button" class="ck-push" id="stashMenu" title="More stash options"></button>
+        </span>
+        <span class="ck-grow"></span>
+        <button type="button" class="ck-push" id="apply" title="The focused stash's changes into the working folder; the stash stays">Apply</button>
+        <button type="button" class="ck-push" id="pop" title="Apply, then drop the stash">Pop</button>
+        <button type="button" class="ck-push" id="drop" title="Delete the focused stash">Drop</button>
+      </div>
+    </div>
+    <div id="list"></div>
   </div>
 </body>
 </html>

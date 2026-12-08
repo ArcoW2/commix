@@ -4,19 +4,36 @@
   <meta charset="utf-8">
   <title>History</title>
   <link rel="icon" href="data:,">
-  <!-- The History pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The History pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): the commits of a branch with their
+       graph, GitM8's history list (history.js). -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="historylist.css">
+  <link rel="stylesheet" href="history.css">
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="dates.js" defer></script>
+  <script src="historylist.js" defer></script>
+  <script src="history.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>History</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div class="page">
+    <div class="hist-bar">
+      <select id="hist-branch" title="The branch, remote branch or tag whose history is shown"></select>
+      <button id="hist-first-parent" class="toggle" title="Only the first parent of each merge: the branch's own line">First parent</button>
+      <span class="hist-gap"></span>
+      <button id="hist-label-branch" class="toggle on" title="Show branch labels">Branches</button>
+      <button id="hist-label-remote" class="toggle on" title="Show remote branch labels">Remote</button>
+      <button id="hist-label-tag" class="toggle on" title="Show tag labels">Tags</button>
+      <input id="hist-filter" type="text" spellcheck="false" placeholder="Filter history" title="Subject, author or the start of a commit ID">
+    </div>
+    <div class="hist-head">
+      <span class="cell c-graph">Graph</span><span class="cell c-sync"></span><span class="cell c-id">ID</span>
+      <span class="cell c-subject">Message</span><span class="cell c-author">Author</span><span class="cell c-date">Date</span>
+    </div>
+    <div class="message" id="hist-message" hidden></div>
+    <div class="body" id="hist-list" tabindex="0"></div>
   </div>
 </body>
 </html>

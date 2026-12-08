@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <title>Commit files</title>
   <link rel="icon" href="data:,">
-  <!-- The Commit files pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Commit files pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): the files the focused commit
+       (or stash) changed; the focused file goes to the Diff pane (files.js). -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="historylist.css">
+  <link rel="stylesheet" href="files.css">
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="historylist.js" defer></script>
+  <script src="files.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Commit files</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div class="page">
+    <div class="files-head" id="files-head"></div>
+    <div class="message" id="files-message" hidden></div>
+    <div class="body" id="files-list" tabindex="0"></div>
   </div>
 </body>
 </html>

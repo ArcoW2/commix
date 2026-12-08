@@ -1,0 +1,9 @@
+/* The input dialogs of Branches, Changes and Stashes (branchesdialog.js): a line, the fields under their labels,
+   check boxes on one line with their label, OK and Cancel. */
+dialog.inline.ask.ck-form { width: 420px; }
+.ck-form-text { margin: 0; color: var(--fg-dim); overflow-wrap: anywhere; }
+.ck-form-field { display: flex; flex-direction: column; gap: 3px; }
+.ck-form-field > input, .ck-form-field > select, .ck-form-field > textarea { box-sizing: border-box; width: 100%; }
+.ck-form-field > textarea { resize: vertical; min-height: 4.5em; }
+.ck-form-check { display: flex; align-items: center; gap: 6px; }
+.ck-form-check.off { color: var(--fg-dim); }

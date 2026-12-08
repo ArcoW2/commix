@@ -280,7 +280,7 @@ sealed class MainForm : Form
                 else
                 {
                     try { answer["value"] = await SessionMessages.HandleAsync(session, msg); }
-                    catch (Exception ex) when (ex is System.Text.Json.JsonException or ArgumentException or InvalidOperationException or KeyNotFoundException)
+                    catch (Exception ex) when (ex is System.Text.Json.JsonException or ArgumentException or InvalidOperationException or KeyNotFoundException or NotSupportedException)
                     {
                         answer["value"] = SessionMessages.ToJson(new Notice(false, ex.Message));
                     }

@@ -68,6 +68,14 @@ public class SteeringModelTests
     }
 
     [Fact]
+    public void AConflictGoesToThePageAsJson()
+    {
+        var json = SessionMessages.ToJson(Conflict())!.ToJsonString();
+        Assert.Contains("\"ours\":[\"ours\"]", json);
+        Assert.DoesNotContain("format", json, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void TextBytesKeepsEncodingAndBom()
     {
         byte[] bom = [0xEF, 0xBB, 0xBF, (byte)'x', (byte)'\r', (byte)'\n'];

@@ -1,0 +1,76 @@
+/* The Merge pane (GitM8's merge editor), after diff.css: the two sides over the result, a splitter between them; a
+   conflict's rows tinted by its state (GitM8's MergeRow: unresolved, this side taken, this side left out). */
+
+.mr-top {
+  flex: var(--mr-top, 55) 1 0;
+  min-height: 40px;
+  display: flex;
+}
+.mr-side {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mr-side + .mr-side { border-left: 1px solid var(--border); }
+.mr .dp-head { flex: none; border-bottom: 1px solid var(--border); background: var(--bg-side); }
+.mr-side .dp-col { flex: 1; }
+.mr-file { color: var(--fg-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+.mr-split {
+  flex: none;
+  height: 5px;
+  cursor: row-resize;
+  background: var(--border);
+}
+.mr-split:hover, .mr-split.on { background: var(--accent); }
+
+.mr-bottom {
+  flex: calc(100 - var(--mr-top, 55)) 1 0;
+  min-height: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The conflict's rows: its take box on its first row. */
+.dr.conf-un { background: color-mix(in srgb, var(--conflict) 22%, var(--pane-bg, var(--bg))); }
+.dr.conf-taken { background: color-mix(in srgb, var(--added) 22%, var(--pane-bg, var(--bg))); }
+.dr.conf-out { background: color-mix(in srgb, var(--fg-dim) 14%, var(--pane-bg, var(--bg))); }
+.dr.conf-out .lt { opacity: .6; }
+.dr .tk { flex: none; width: 3ch; display: flex; align-items: center; justify-content: center; }
+.dr .tk input { margin: 0; }
+.dr.cur-conf { box-shadow: inset 3px 0 var(--accent); }
+
+/* The result: a text box over its colours (the box's text transparent, its caret not). */
+.mr-edit {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  font-family: var(--code-font, Consolas, "Cascadia Mono", monospace);
+  font-size: var(--pane-size, 13px);
+  line-height: 1.45;
+}
+.mr-edit pre, .mr-edit textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+  tab-size: 4;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+}
+.mr-edit pre { overflow: hidden; color: var(--fg); background: var(--pane-bg, var(--bg)); pointer-events: none; }
+.mr-edit textarea {
+  resize: none;
+  color: transparent;
+  caret-color: var(--fg);
+  background: transparent !important;
+  outline: none !important;
+}
+.mr-edit textarea::selection { color: transparent; background: color-mix(in srgb, var(--select) 70%, transparent); }
+.mr-marker { display: inline-block; min-width: 100%; color: var(--conflict); font-weight: 600; background: color-mix(in srgb, var(--conflict) 16%, transparent); }

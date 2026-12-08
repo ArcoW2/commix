@@ -1,0 +1,54 @@
+/* The History and Commit files pages (historylist.js), after app.css and pane.css: a bar on top, the list under it
+   filling the pane, its rows as Foldex's lists draw them (app.css .row). */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page > .body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;   /* the list keeps its place itself (rows made again as it scrolls) */
+}
+
+.page .rows > .row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 0 6px;
+  cursor: default;
+}
+
+/* The list without the keyboard (another pane has it, or another window): the highlights a little less strong, as
+   app.css does for a pane that is not the active one. */
+.body:not(:focus) .row.selected {
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) var(--selected-up, 0%), color-mix(in srgb, var(--select) var(--selected-keep, 40%), var(--pane-bg, var(--bg)))) 70%, var(--pane-bg, var(--bg)));
+  color: inherit;
+}
+
+.body:not(:focus) .row.selected.focused {
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) var(--focused-up, 30%), color-mix(in srgb, var(--select) var(--focused-keep, 100%), var(--pane-bg, var(--bg)))) 70%, var(--pane-bg, var(--bg)));
+}
+
+.page .message {
+  padding: 12px;
+  color: var(--fg-dim);
+  white-space: normal;
+}
+
+.cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+}
+
+.dim { color: var(--fg-dim); }
+.mono { font-family: Consolas, "Cascadia Mono", monospace; }

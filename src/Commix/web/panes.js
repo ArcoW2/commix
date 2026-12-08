@@ -15,9 +15,9 @@ const Branches = [0, 1, 2, 3, 4, 5];   // as many as a theme's list (ThemeFile.B
 // title, the kinds it follows (the first one there is when it is made; none: a root), and whether it opens floating.
 // The window's own panes (Log, F1, Settings, Manage projects) are kinds too, opened by their actions.
 const PaneKinds = {
-  history: { page: 'history.html', title: 'History' },
-  commit: { page: 'commit.html', title: 'Commit', follows: ['history'] },
-  files: { page: 'files.html', title: 'Commit files', follows: ['history'] },
+  history: { page: 'history.html', title: 'History', follows: ['branches'] },
+  commit: { page: 'commit.html', title: 'Commit', follows: ['history', 'stashes'] },
+  files: { page: 'files.html', title: 'Commit files', follows: ['history', 'stashes'] },
   diff: { page: 'diff.html', title: 'Diff', follows: ['files', 'changes'] },
   changes: { page: 'changes.html', title: 'Changes' },
   stashes: { page: 'stashes.html', title: 'Stashes' },

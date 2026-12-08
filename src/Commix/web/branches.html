@@ -4,19 +4,27 @@
   <meta charset="utf-8">
   <title>Branches</title>
   <link rel="icon" href="data:,">
-  <!-- The Branches pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Branches pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's branch tree): the local
+       branches, the remote branches by remote, the tags, the remotes; what can be done with each in its menu. -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="changes.css">
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="changeskit.js" defer></script>
+  <script src="branches.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Branches</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div class="ck-page">
+    <div class="ck-message ck-hidden" id="none">No repository.</div>
+    <div class="ck-top" id="top">
+      <div class="ck-line">
+        <input id="filter" type="text" spellcheck="false" placeholder="Filter">
+        <span id="tools" class="ck-line"></span>
+      </div>
+    </div>
+    <div id="list"></div>
   </div>
 </body>
 </html>

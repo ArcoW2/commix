@@ -1,0 +1,86 @@
+/* The Changes, Stashes and Branches panes (changes.js, stashes.js, branches.js; changeskit.js), after app.css and
+   pane.css: a top part that stays (the commit box, a message field, a filter) and a list that scrolls under it. Rows
+   take app.css's highlights (.row, .selected, .focused). */
+.ck-page { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; font: var(--pane-size, 13px) var(--pane-font, inherit); }
+.ck-top { flex: none; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--border); }
+.ck-top:empty { display: none; }
+.ck-list { flex: 1; min-height: 0; overflow: auto; outline: none; padding: 2px 0 8px; }
+.ck-list:focus .row.focused { outline: 1px solid var(--accent); outline-offset: -1px; }
+.ck-message { padding: 12px; color: var(--fg-dim); }
+.ck-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ck-dim { color: var(--fg-dim); }
+.ck-grow { flex: 1; min-width: 0; }
+.ck-hidden { display: none !important; }
+
+/* Icons and small buttons (changeskit.js icon, smallButton). */
+.ck-icon { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ck-button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 22px; height: 20px;
+  padding: 0 4px; color: var(--fg); background: none; border: 1px solid transparent; border-radius: 3px; cursor: pointer; }
+.ck-button:hover:not(:disabled) { background: var(--hover); border-color: var(--border); }
+.ck-button:disabled { opacity: .4; cursor: default; }
+.ck-button.ck-text { padding: 0 8px; }
+
+/* Buttons with a frame (Commit, Stash, Continue): as a dialog's. */
+.ck-push { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, var(--bg-bar, var(--bg)));
+  border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); border-radius: 4px; padding: 3px 12px; cursor: pointer; font: inherit; }
+.ck-push:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 18%, var(--bg-bar, var(--bg))); }
+.ck-push:disabled { opacity: .45; cursor: default; }
+.ck-push:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ck-push.ck-main { border-color: var(--accent); }
+/* A split button: the main part and its arrow, one frame. */
+.ck-split { display: inline-flex; }
+.ck-split > .ck-push:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ck-split > .ck-push + .ck-push { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; padding: 3px 4px; display: inline-flex; align-items: center; }
+
+.ck-top textarea, .ck-top input[type=text], .ck-top input:not([type]) { box-sizing: border-box; width: 100%; font: inherit; }
+.ck-top textarea { resize: vertical; min-height: 4.6em; }
+.ck-check { display: inline-flex; align-items: center; gap: 4px; }
+
+/* A row: its indent, a fold arrow, a mark, its text, what is at its right; buttons shown on hover or when focused. */
+.ck-list .row { display: flex; align-items: center; gap: 4px; min-height: var(--row-height, 22px); padding: 0 6px 0 calc(6px + var(--depth, 0) * 14px);
+  white-space: nowrap; cursor: default; position: relative; }
+.ck-fold { flex: none; width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; color: var(--fg-dim); }
+.ck-fold .ck-icon { width: 11px; height: 11px; }
+.ck-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ck-detail { flex: none; color: var(--fg-dim); margin-left: 6px; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+.ck-path { min-width: 0; flex: 1; color: var(--fg-dim); overflow: hidden; text-overflow: ellipsis; }
+.ck-row-buttons { flex: none; display: none; gap: 1px; margin-left: auto; }
+.ck-list .row:hover .ck-row-buttons, .ck-list .row.focused .ck-row-buttons { display: inline-flex; }
+.ck-right { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; flex: none; }
+
+/* A section's head (Unmerged, Staged, Changes; Branches' parts): bold, its count, its buttons always there. */
+.ck-list .row.ck-section { font-weight: 600; margin-top: 4px; }
+.ck-list .row.ck-section .ck-row-buttons { display: inline-flex; font-weight: normal; }
+.ck-hint { padding: 2px 12px 6px 26px; color: var(--fg-dim); white-space: normal; }
+
+/* A change by its kind (the theme's Git colours): its letter. */
+.ck-kind { flex: none; width: 1.1em; text-align: center; font-weight: 600; font-family: Consolas, "Cascadia Mono", monospace; }
+.ck-kind.added, .ck-kind.untracked { color: var(--added); }
+.ck-kind.deleted { color: var(--deleted); }
+.ck-kind.modified, .ck-kind.renamed, .ck-kind.copied, .ck-kind.typeChanged { color: var(--modified); }
+.ck-kind.conflicted { color: var(--conflict); }
+.ck-name.deleted { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--fg) 50%, transparent); }
+
+/* The banner of an operation in progress (merge, rebase, cherry-pick, revert). */
+.ck-banner { background: var(--banner); color: var(--banner-fg, var(--fg)); border-radius: 4px; padding: 6px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ck-banner .ck-grow { min-width: 12em; }
+
+/* Work items linked to the next commit: chips. */
+.ck-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ck-chip { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 6px; border: 1px solid var(--border); border-radius: 10px; max-width: 100%; }
+.ck-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-chip .ck-id { color: var(--accent); }
+.ck-chip .ck-button { min-width: 16px; height: 16px; }
+
+/* A label's mark (Branches): the theme's pill colours. */
+.ck-mark { flex: none; width: 9px; height: 9px; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
+.ck-mark.branch { background: var(--label-branch); }
+.ck-mark.remoteBranch, .ck-mark.remote { background: var(--label-remote); }
+.ck-mark.tag { background: var(--label-tag); }
+.ck-mark.current { background: var(--label-current); }
+.ck-list .row.ck-current { font-weight: 700; }
+.ck-list .row.ck-current::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; background: var(--accent); border-radius: 2px; }
+.ck-warn { color: var(--warning); }
+.ck-counts { display: inline-flex; align-items: center; gap: 1px; color: var(--fg-dim); }
+.ck-counts .ck-icon { width: 11px; height: 11px; }
+.ck-button.ck-on { color: var(--accent); border-color: var(--border); }

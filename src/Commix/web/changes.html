@@ -4,19 +4,46 @@
   <meta charset="utf-8">
   <title>Changes</title>
   <link rel="icon" href="data:,">
-  <!-- The Changes pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Changes pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4; GitM8's Git Changes): the commit
+       message and Commit, an operation in progress, the unmerged, staged and other changes. -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="changes.css">
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="changeskit.js" defer></script>
+  <script src="changes.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Changes</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div class="ck-page">
+    <div class="ck-message ck-hidden" id="none">No repository.</div>
+    <div class="ck-top" id="top">
+      <div class="ck-line">
+        <span class="ck-name ck-grow" id="branch"></span>
+        <span class="ck-counts" id="counts"></span>
+        <span class="ck-split" id="views"></span>
+      </div>
+      <div class="ck-banner ck-hidden" id="banner">
+        <span class="ck-grow" id="bannerText"></span>
+        <button type="button" class="ck-push" id="continue">Continue</button>
+        <button type="button" class="ck-push" id="skip">Skip</button>
+        <button type="button" class="ck-push" id="abort">Abort</button>
+      </div>
+      <textarea id="message" spellcheck="true" placeholder="Enter a message &lt;Required&gt;" title="Ctrl+Enter commits"></textarea>
+      <div class="ck-line">
+        <span class="ck-split">
+          <button type="button" class="ck-push ck-main" id="commit">Commit all</button>
+          <button type="button" class="ck-push" id="commitMenu" title="More commit options"></button>
+        </span>
+        <label class="ck-check" id="amendBox"><input type="checkbox" id="amend">Amend</label>
+      </div>
+      <div class="ck-hidden" id="workItems">
+        <div class="ck-line ck-dim">Related work items</div>
+        <div class="ck-chips" id="chips"></div>
+      </div>
+    </div>
+    <div id="list"></div>
   </div>
 </body>
 </html>

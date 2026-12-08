@@ -81,8 +81,10 @@ public sealed record MergeSegment(IReadOnlyList<string> Lines, IReadOnlyList<str
 }
 
 /// <summary>The three-way merge of one conflicted file. <see cref="Format"/>: the working file's text as it is (ours,
-/// with markers or not), whose encoding, byte order mark and line ending the result is written back with.</summary>
-public sealed record ConflictText(IReadOnlyList<MergeSegment> Segments, bool FinalNewLine, DecodedText Format);
+/// with markers or not), whose encoding, byte order mark and line ending the result is written back with; not sent to
+/// the pages (steering reads it again when it saves).</summary>
+public sealed record ConflictText(IReadOnlyList<MergeSegment> Segments, bool FinalNewLine,
+    [property: System.Text.Json.Serialization.JsonIgnore] DecodedText Format);
 
 /// <summary>What a provider can do (3.3, Capabilities): the steering layer offers, and the ribbon shows, only what is
 /// there.</summary>

@@ -4,19 +4,39 @@
   <meta charset="utf-8">
   <title>Diff</title>
   <link rel="icon" href="data:,">
-  <!-- The Diff pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Diff pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4, 3.11): docked in a frame of its
+       window's page, or floating. -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="diff.css">
+  <script src="vendor/codemirror.js" defer></script>
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="diffcode.js" defer></script>
+  <script src="diffpane.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Diff</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
+  <div id="dp" class="pane-page-body dp" tabindex="0">
+    <div class="dp-bar" hidden>
+      <span class="dp-count"></span>
+      <button class="dp-go" data-do="prev" title="Previous difference (Shift+F7)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
+      <button class="dp-go" data-do="next" title="Next difference (F7)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button>
+      <label title="Spaces and tabs: their amount inside a line, all of them at the ends; an empty line against none"><input type="checkbox" data-opt="whitespace"> Ignore whitespace</label>
+      <label><input type="checkbox" data-opt="case"> Ignore case</label>
+      <span class="dp-note"></span>
+      <span class="dp-gap"></span>
+      <button data-do="stage" title="The selected lines into the index">Stage lines</button>
+      <button data-do="unstage" title="The selected lines out of the index">Unstage lines</button>
+      <button data-do="discard" title="The selected lines of the working file back as they were">Discard lines</button>
+      <button data-do="layout" title="Side by side, or inline (one column)">Side by side</button>
+    </div>
+    <div class="dp-heads" hidden><div class="dp-head"></div><div class="dp-head"></div></div>
+    <div class="dp-views">
+      <div class="dp-col" tabindex="-1"></div>
+      <div class="dp-col" tabindex="-1"></div>
+      <div class="dp-msg"><p>Choose a file in Changes or Commit files.</p></div>
+    </div>
   </div>
 </body>
 </html>

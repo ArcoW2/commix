@@ -1,0 +1,123 @@
+/* The History pane's page (history.js): its bar, the column heads, the rows with the graph and the label pills. */
+.page {
+  --c-graph: 60px;
+  --c-sync: 14px;
+  --c-id: 7.5em;
+  --c-author: 140px;
+  --c-date: 130px;
+}
+
+.hist-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-bar);
+}
+
+.hist-bar select { max-width: 40%; min-width: 0; }
+.hist-gap { flex: 1; }
+.hist-bar input { width: 180px; min-width: 60px; flex: 0 1 180px; }
+
+.hist-bar .toggle {
+  color: var(--fg);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 1px 8px;
+}
+
+.hist-bar .toggle:hover { background: var(--hover); }
+.hist-bar .toggle.on { background: var(--select); border-color: var(--accent); }
+.hist-bar .toggle[hidden] { display: none; }
+
+.hist-head {
+  flex: none;
+  display: flex;
+  padding: 2px 6px;
+  color: var(--fg-dim);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  font-family: var(--pane-font, inherit);
+  font-size: var(--pane-size, inherit);
+}
+
+/* The columns, the same in the head and every row. */
+.c-graph { width: var(--c-graph); }
+.c-sync { width: var(--c-sync); }
+.c-id { width: var(--c-id); }
+.c-subject { flex: 1 1 auto; min-width: 40px; display: flex; align-items: center; gap: 4px; }
+.c-author { width: var(--c-author); padding-left: 8px; }
+.c-date { width: var(--c-date); padding-left: 8px; }
+.hist-head .c-subject { display: block; }
+.filtered .c-graph { display: none; }
+.c-subject > .subject { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.row .c-id { font-family: Consolas, "Cascadia Mono", monospace; color: var(--fg-dim); }
+.row.selected .c-id { color: inherit; }
+
+/* The graph (as GitM8's GraphCell): the lanes in the theme's lane colours, a node per commit, the one checked out
+   hollow. */
+.c-graph svg { display: block; overflow: hidden; }
+.c-graph line { stroke-width: 1.6; }
+.c-graph .l0 { stroke: var(--lane-0); fill: var(--lane-0); }
+.c-graph .l1 { stroke: var(--lane-1); fill: var(--lane-1); }
+.c-graph .l2 { stroke: var(--lane-2); fill: var(--lane-2); }
+.c-graph .l3 { stroke: var(--lane-3); fill: var(--lane-3); }
+.c-graph .l4 { stroke: var(--lane-4); fill: var(--lane-4); }
+.c-graph .l5 { stroke: var(--lane-5); fill: var(--lane-5); }
+.c-graph .l6 { stroke: var(--lane-6); fill: var(--lane-6); }
+.c-graph circle { stroke: none; }
+.c-graph circle.head { fill: var(--bg); stroke-width: 1.6; }
+.c-graph circle.head.l0 { stroke: var(--lane-0); } .c-graph circle.head.l1 { stroke: var(--lane-1); }
+.c-graph circle.head.l2 { stroke: var(--lane-2); } .c-graph circle.head.l3 { stroke: var(--lane-3); }
+.c-graph circle.head.l4 { stroke: var(--lane-4); } .c-graph circle.head.l5 { stroke: var(--lane-5); }
+.c-graph circle.head.l6 { stroke: var(--lane-6); }
+
+/* Outgoing (not pushed yet) and incoming (not pulled yet): an arrow up or down. */
+.c-sync svg { display: block; margin: auto; fill: none; stroke: var(--fg-dim); stroke-width: 1.4; }
+
+/* The label pills: a branch, a remote branch, a tag; the branch checked out in its own colour with an outline. */
+.pill {
+  flex: none;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  line-height: 1.35;
+  font-size: .92em;
+  color: var(--fg);
+}
+.pill.branch { background: var(--label-branch); }
+.pill.remoteBranch { background: var(--label-remote); }
+.pill.tag { background: var(--label-tag); }
+.pill.head { background: var(--label-current); }
+.pill.current { background: var(--label-current); border-color: var(--accent); font-weight: 600; }
+
+/* A section's head (Incoming, Local History): a chevron and its title, its two buttons as links. */
+.row.section { gap: 6px; font-weight: 600; background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.row.section .chevron {
+  width: 0;
+  height: 0;
+  margin: 0 4px;
+  border: 4px solid transparent;
+  border-left: 5px solid var(--fg-dim);
+  border-right: 0;
+}
+.row.section.open .chevron { border: 4px solid transparent; border-top: 5px solid var(--fg-dim); border-bottom: 0; margin-top: 2px; }
+.row.section .title { margin-right: 12px; cursor: pointer; }
+.link {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: normal;
+  cursor: pointer;
+}
+.link:hover { text-decoration: underline; }
+.row.section .sep { color: var(--fg-dim); font-weight: normal; }
+.row.more { padding-left: 12px; }

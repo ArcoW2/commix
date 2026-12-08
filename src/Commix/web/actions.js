@@ -72,7 +72,12 @@ paneActionOf('changes.commitStaged', 'Commit staged', 'changes', { group: 'chang
 paneActionOf('changes.amend', 'Amend', 'changes', { group: 'changes', capability: 'amend', hint: 'the last commit made again with the changes and the message in Changes' });
 repoAction('changes.stageAll', 'Stage all', 'stageAll', { group: 'changes', capability: 'stagingArea' });
 repoAction('changes.unstageAll', 'Unstage all', 'unstageAll', { group: 'changes', capability: 'stagingArea' });
-repoAction('stash.save', 'Stash', 'stash', { group: 'changes', capability: 'stash', hint: 'the changes put aside in a stash, the working folder clean' });
+paneActionOf('stash.save', 'Stash', 'stashes', { group: 'changes', capability: 'stash', hint: 'the changes put aside in a stash, with the message in Stashes, the working folder clean' });
+paneActionOf('stash.keepStaged', 'Stash and keep staged', 'stashes', { group: 'changes', capability: 'stash', hint: 'every change stashed, the staged ones also kept in place' });
+paneActionOf('stash.includeUntracked', 'Stash including untracked', 'stashes', { group: 'changes', capability: 'stash', hint: 'the untracked files stashed too' });
+paneActionOf('stash.apply', 'Apply stash', 'stashes', { group: 'changes', capability: 'stash', hint: 'the focused stash applied, kept in the list' });
+paneActionOf('stash.pop', 'Pop stash', 'stashes', { group: 'changes', capability: 'stash', hint: 'the focused stash applied and dropped' });
+paneActionOf('stash.drop', 'Drop stash', 'stashes', { group: 'changes', capability: 'stash', hint: 'the focused stash thrown away' });
 repoAction('repo.continue', 'Continue', 'continue', { group: 'changes', capability: 'continueAbort', enabled: inOperation,
   hint: 'the merge, rebase, cherry-pick or revert in progress, once its conflicts are resolved' });
 repoAction('repo.abort', 'Abort', 'abort', { group: 'changes', capability: 'continueAbort', enabled: inOperation,
@@ -106,6 +111,8 @@ paneActionOf('tag.new', 'New tag', 'branches', { group: 'branches' });
 
 // ---------- History (the History pane: its focused commit, its view) ----------
 
+paneActionOf('history.newBranch', 'New branch here', 'history', { group: 'history', hint: 'a branch at the focused commit' });
+paneActionOf('history.newTag', 'New tag here', 'history', { group: 'history', hint: 'a tag at the focused commit' });
 paneActionOf('history.cherryPick', 'Cherry-pick', 'history', { group: 'history', capability: 'cherryPick', hint: 'the focused commit onto the branch checked out' });
 paneActionOf('history.revert', 'Revert', 'history', { group: 'history', capability: 'cherryPick', hint: 'a new commit that undoes the focused one' });
 paneActionOf('history.reset', 'Reset to commit', 'history', { group: 'history', capability: 'reset', hint: 'the branch checked out moved to the focused commit' });

@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <title>Commit</title>
   <link rel="icon" href="data:,">
-  <!-- The Commit pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): not built yet. -->
+  <!-- The Commit pane's page (docs/plans/PLAN-rebuild-foldex-architecture.md 3.4): the commit History focused, its
+       message, author, date, ID and parents (commit.js). -->
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="pane.css">
+  <link rel="stylesheet" href="commit.css">
   <script src="menu.js" defer></script>
   <script src="pane.js" defer></script>
   <script src="repo.js" defer></script>
-  <script src="placeholder.js" defer></script>
+  <script src="dates.js" defer></script>
+  <script src="commit.js" defer></script>
 </head>
 <body>
-  <div class="pane-page-body placeholder" tabindex="0">
-    <h1>Commit</h1>
-    <p>Not built yet.</p>
-    <p class="placeholder-info"></p>
-  </div>
+  <div class="pane-page-body commit-page" id="commit" tabindex="0"></div>
 </body>
 </html>
